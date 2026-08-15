@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="2026 上海．雲南 17 天旅行手冊，收錄上海、大理、麗江、香格里拉與昆明的行程、實拍照片、景點介紹與在地美食推薦。">
+<title>2026 上海．雲南 17 天｜終極旅行手冊</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;900&display=swap');
+
+:root {
+  --navy: #16324f;
+  --navy-soft: #4b6076;
+  --red: #c8352c;
+  --red-dark: #9c281f;
+  --gold: #c8903e;
+  --cream: #f7f1e4;
+  --paper: #ffffff;
+  --line: rgba(22,50,79,.13);
+  --shadow: 0 18px 46px rgba(22,50,79,.10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--navy);
+  font-family: "Noto Sans TC", system-ui, sans-serif;
+  background: linear-gradient(180deg, #eef2f6, #f7f4ec 45%, #eef1f5);
+  line-height: 1.65;
+}
+img { display: block; width: 100%; }
+a { color: inherit; }
+
+.shell { width: min(1220px, calc(100% - 32px)); margin: 24px auto 72px; }
+.paper {
+  position: relative; overflow: hidden; margin-bottom: 22px;
+  border: 1px solid rgba(255,255,255,.7); border-radius: 26px;
+  background: var(--paper); box-shadow: var(--shadow);
+}
+.pad { padding: clamp(24px, 5vw, 56px); }
+.flag { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 24px; background: var(--red); border-radius: 3px; color: white; font-size: 16px; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.section-kicker { margin: 0 0 6px; color: var(--red); font-size: 12px; font-weight: 900; letter-spacing: .2em; text-transform: uppercase; }
+.section-title { margin: 0; font-family: "Noto Serif TC", serif; font-size: clamp(28px, 4.4vw, 46px); line-height: 1.2; }
+
+/* ---- Cover ---- */
+.cover-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.cover-top .eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .12em; color: var(--navy-soft); }
+.cover h1 { margin: 4px 0 6px; font-family: "Noto Serif TC", serif; font-size: clamp(36px, 6vw, 64px); line-height: 1.1; color: var(--navy); }
+.script-tag { display: inline-block; font-family: "Noto Serif TC", serif; font-style: italic; color: var(--red); font-weight: 700; font-size: 15px; margin-left: 4px; }
+.badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.badge-row span { border-radius: 99px; padding: 6px 14px; font-size: 12px; font-weight: 800; }
+.badge-row .b-red { background: var(--red); color: white; }
+.badge-row .b-line { border: 1px solid var(--line); color: var(--navy-soft); }
+.cover-lead { max-width: 620px; color: var(--navy-soft); font-size: 15px; }
+.cover-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin-top: 22px; }
+.route-map { width: 100%; height: auto; }
+.info-card { padding: 20px 22px; border: 1px solid var(--line); border-radius: 20px; background: #fbfaf6; }
+.info-card h3 { margin: 0 0 14px; font-size: 15px; }
+.transport-row { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--line); }
+.transport-row:first-of-type { border-top: 0; }
+.t-icon { font-size: 17px; }
+.transport-row b { display: block; font-size: 13px; }
+.transport-row small { color: var(--navy-soft); font-size: 12px; }
+.hl-row { display: flex; flex-wrap: wrap; gap: 18px; }
+.hl-circle { margin: 0; width: 118px; text-align: center; }
+.hl-circle img { width: 110px; height: 110px; object-fit: cover; border-radius: 50%; border: 3px solid white; box-shadow: 0 6px 16px rgba(22,50,79,.18); margin: 0 auto; }
+.hl-circle figcaption { margin-top: 8px; font-size: 11.5px; font-weight: 800; }
+.hl-circle figcaption small { display: block; color: var(--navy-soft); font-weight: 500; font-size: 10px; }
+
+/* ---- Route overview ---- */
+.route-card { align-self: stretch; padding: 24px; border-radius: 22px; color: white; background: linear-gradient(150deg, var(--navy), #0e2136); }
+.route-card h3 { margin: 0 0 16px; font-size: 15px; }
+.route-item { position: relative; display: grid; grid-template-columns: 30px 1fr; gap: 12px; min-height: 52px; }
+.route-item:not(:last-child)::before { content:""; position:absolute; left:12px; top:26px; bottom:0; border-left:1px dashed rgba(255,255,255,.4); }
+.route-num { display:grid; width:24px; height:24px; place-items:center; border-radius:50%; background:var(--red); color:white; font-size:11px; font-weight:900; }
+.route-item b { display:block; font-size: 14px; }
+.route-item small { color: rgba(255,255,255,.62); font-size: 11px; }
+
+/* ---- Stay grid ---- */
+.stay-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+.stay-card { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #fbfaf6; }
+.stay-icon { font-size: 18px; }
+.stay-card b { display: block; margin-top: 8px; font-size: 13px; line-height: 1.4; }
+.stay-card small { color: var(--navy-soft); font-size: 11px; }
+
+/* ---- Chapters ---- */
+.chapter-head { position: relative; min-height: 300px; display: flex; align-items: end; overflow: hidden; color: white; background: linear-gradient(150deg, var(--navy), #0e2136); }
+.chapter-head img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.chapter-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(9,25,41,.92), rgba(9,25,41,.15) 80%); }
+.chapter-cover-fallback { position: absolute; inset: 0; display: grid; place-items: center; }
+.chapter-cover-fallback span { font-family: "Noto Serif TC", serif; font-size: 88px; font-weight: 900; color: rgba(255,255,255,.10); letter-spacing: .1em; }
+.chapter-heading { position: relative; z-index: 2; width: 100%; padding: 30px clamp(22px, 5vw, 54px); }
+.chapter-heading .chapter-no { color: #ffd9a8; font-size: 12px; font-weight: 900; letter-spacing: .16em; }
+.chapter-heading h2 { margin: 6px 0; font-family: "Noto Serif TC", serif; font-size: clamp(28px, 5vw, 46px); }
+.chapter-heading p { margin: 0; color: rgba(255,255,255,.78); font-size: 14px; max-width: 640px; }
+
+.chapter-map { position: relative; padding: 22px clamp(22px, 5vw, 54px) 0; }
+.chapter-map img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(22,50,79,.10); }
+.chapter-map-cap { display: block; margin-top: 8px; color: var(--navy-soft); font-size: 12px; font-weight: 700; text-align: center; }
+
+.food-card { margin: 0 0 26px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--cream); }
+.food-card h3 { margin: 0 0 10px; font-size: 14px; }
+.food-row { display: flex; gap: 10px; padding: 6px 0; font-size: 12.5px; border-top: 1px dashed rgba(22,50,79,.12); }
+.food-row:first-of-type { border-top: 0; }
+.food-row b { flex: 0 0 auto; white-space: nowrap; color: var(--red-dark); }
+.food-row span { color: var(--navy-soft); }
+
+.days { padding: clamp(14px, 3vw, 40px); }
+.day { display: grid; grid-template-columns: 92px 1fr; gap: clamp(14px, 3vw, 28px); padding: 26px 0; border-bottom: 1px solid var(--line); }
+.day:last-child { border-bottom: 0; }
+.date-badge { align-self: start; overflow: hidden; border-radius: 16px; color: white; background: var(--navy); text-align: center; box-shadow: 0 8px 20px rgba(22,50,79,.2); }
+.date-badge strong { display: block; padding: 10px 4px 4px; font-family: "Noto Serif TC", serif; font-size: 22px; line-height: 1; }
+.date-badge span { display: block; padding: 3px 6px 8px; font-size: 10px; font-weight: 800; }
+.day-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.day-top h3 { margin: 0; font-family: "Noto Serif TC", serif; font-size: clamp(19px, 2.6vw, 25px); }
+.city-tag { border-radius: 99px; padding: 3px 11px; background: var(--cream); color: var(--red-dark); font-size: 11px; font-weight: 800; }
+.stay { display: inline-block; margin-top: 6px; color: var(--navy-soft); font-size: 12px; font-weight: 700; }
+.transport { display: inline-flex; margin-top: 8px; border-radius: 99px; padding: 6px 13px; background: var(--cream); color: var(--red-dark); font-size: 12px; font-weight: 800; }
+.empty-note { color: var(--navy-soft); font-size: 13px; font-style: italic; }
+
+.period { margin-top: 20px; }
+.period-tag { display: inline-block; margin-bottom: 8px; border-bottom: 2px solid var(--gold); font-size: 12.5px; font-weight: 900; color: var(--navy); }
+.logi-line { margin: 4px 0 10px; font-size: 12.5px; color: var(--navy-soft); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+/* Spot cards: full, uncropped images (no object-fit crop, no forced height) */
+.spot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; margin-top: 12px; align-items: start; }
+.spot-card { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #fbfaf6; box-shadow: 0 10px 24px rgba(22,50,79,.08); }
+.spot-img { position: relative; display: flex; flex-direction: column; gap: 4px; background: #0e2136; }
+.spot-img img { width: 100%; height: auto; display: block; }
+.photo-count { position: absolute; right: 10px; top: 10px; padding: 3px 10px; border-radius: 99px; background: rgba(9,25,41,.65); color: white; font-size: 10.5px; font-weight: 800; backdrop-filter: blur(4px); }
+.spot-copy { padding: 16px 20px 20px; }
+.spot-card.no-photo { border-left: 4px solid var(--gold); }
+.spot-card.no-photo .spot-copy { padding: 18px 22px; }
+.spot-card h4 { margin: 0 0 8px; font-family: "Noto Serif TC", serif; font-size: 18px; }
+.spot-card p { margin: 0; font-size: 13px; color: var(--navy-soft); line-height: 1.75; }
+
+.filmstrip { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+.filmstrip img { height: 130px; object-fit: cover; }
+.footer { padding: 34px; color: white; background: var(--navy); text-align: center; }
+.footer strong { display: block; font-family: "Noto Serif TC", serif; font-size: 24px; }
+.footer span { color: rgba(255,255,255,.6); font-size: 11px; letter-spacing: .12em; }
+
+@media (max-width: 760px) {
+  .cover-grid { grid-template-columns: 1fr; }
+  .stay-grid { grid-template-columns: repeat(2, 1fr); }
+  .day { grid-template-columns: 1fr; }
+  .date-badge { display: flex; width: fit-content; align-items: center; }
+  .date-badge strong { padding: 8px 6px 8px 12px; font-size: 19px; }
+  .date-badge span { padding: 8px 12px 8px 0; }
+  .spot-grid { grid-template-columns: 1fr; }
+  .filmstrip { grid-template-columns: repeat(4, 1fr); }
+}
+</style>
+</head>
+<body>
+<main class="shell">
+
+<section class="paper pad cover" id="top">
+  <div class="cover-top">
+    <span class="flag">✈</span>
+    <span class="eyebrow">2026 · DEPARTURE EDITION · ROGER'S JOURNEY</span>
+  </div>
+  <h1>上海．雲南 17 天終極旅行手冊<span class="script-tag">Departure Edition</span></h1>
+  <div class="badge-row">
+    <span class="b-red">9/12 – 9/28</span>
+    <span class="b-line">17 DAYS</span>
+    <span class="b-line">城市水鄉 × 蒼山洱海 × 雪山高原</span>
+    <span class="b-line">婚紗紀念旅行</span>
+  </div>
+  <p class="cover-lead">從上海的梧桐街區與江南水鄉出發，走進大理蒼山洱海與麗江古城，在玉龍雪山下留下婚紗紀念，再穿越虎跳峽前往香格里拉，最後從昆明轉機返家。</p>
+
+  <div class="cover-grid">
+    <div class="info-card"><h3>✈ 交通重點</h3><div class="transport-row"><span class="t-icon">✈</span>
+        <div><b>去程　9/12</b><small>松山 T1 17:15 → 虹橋 T1 18:55</small></div></div><div class="transport-row"><span class="t-icon">✈</span>
+        <div><b>上海→大理　9/16</b><small>浦東 T1 16:45 → 大理鳳儀 20:30</small></div></div><div class="transport-row"><span class="t-icon">🚄</span>
+        <div><b>香格里拉→昆明　9/26</b><small>動車 17:25 → 22:04</small></div></div><div class="transport-row"><span class="t-icon">✈</span>
+        <div><b>回程　9/27</b><small>昆明長水 08:05 → 香港 T1 10:25 → 桃園 T1 22:10</small></div></div></div>
+    <svg viewBox="0 0 560 300" class="route-map" role="img" aria-label="行程路線示意圖">
+      <path d="M90 120 L230 210 L340 150 L430 70 L470 230" fill="none" stroke="#c8352c" stroke-width="2" stroke-dasharray="6 6" opacity=".55"/>
+      
+        <g class="pin">
+          <circle cx="90" cy="120" r="11" fill="#c8352c" stroke="white" stroke-width="3"/>
+          <text x="90" y="124" text-anchor="middle" fill="white" font-size="11" font-weight="800">1</text>
+          <text x="106" y="114" fill="#16324f" font-size="15" font-weight="800">上海</text>
+          <text x="106" y="132" fill="#5c7086" font-size="11">9/12–9/16</text>
+        </g>
+        <g class="pin">
+          <circle cx="230" cy="210" r="11" fill="#c8352c" stroke="white" stroke-width="3"/>
+          <text x="230" y="214" text-anchor="middle" fill="white" font-size="11" font-weight="800">2</text>
+          <text x="246" y="204" fill="#16324f" font-size="15" font-weight="800">大理</text>
+          <text x="246" y="222" fill="#5c7086" font-size="11">9/16–9/19</text>
+        </g>
+        <g class="pin">
+          <circle cx="340" cy="150" r="11" fill="#c8352c" stroke="white" stroke-width="3"/>
+          <text x="340" y="154" text-anchor="middle" fill="white" font-size="11" font-weight="800">3</text>
+          <text x="356" y="144" fill="#16324f" font-size="15" font-weight="800">麗江</text>
+          <text x="356" y="162" fill="#5c7086" font-size="11">9/19–9/25</text>
+        </g>
+        <g class="pin">
+          <circle cx="430" cy="70" r="11" fill="#c8352c" stroke="white" stroke-width="3"/>
+          <text x="430" y="74" text-anchor="middle" fill="white" font-size="11" font-weight="800">4</text>
+          <text x="446" y="64" fill="#16324f" font-size="15" font-weight="800">香格里拉</text>
+          <text x="446" y="82" fill="#5c7086" font-size="11">9/25–9/26</text>
+        </g>
+        <g class="pin">
+          <circle cx="470" cy="230" r="11" fill="#c8352c" stroke="white" stroke-width="3"/>
+          <text x="470" y="234" text-anchor="middle" fill="white" font-size="11" font-weight="800">5</text>
+          <text x="486" y="224" fill="#16324f" font-size="15" font-weight="800">昆明</text>
+          <text x="486" y="242" fill="#5c7086" font-size="11">9/26–9/27</text>
+        </g>
+    </svg>
+  </div>
+
+  <div style="margin-top:22px;">
+    <div class="info-card"><h3>★ 本次亮點</h3><div class="hl-row"><figure class="hl-circle"><img src="2026.9.12%20(%E9%80%B1%E5%85%AD)/%E8%B1%AB%E5%9C%92%E5%A4%9C%E6%99%AF.jpg" alt="豫園夜景" loading="lazy"><figcaption>豫園夜景<small>上海</small></figcaption></figure><figure class="hl-circle"><img src="2026.9.14%20(%E9%80%B1%E4%B8%80)/%E6%AD%A6%E5%BA%B7%E5%A4%A7%E6%A8%93.jpg" alt="武康大樓" loading="lazy"><figcaption>武康大樓<small>上海</small></figcaption></figure><figure class="hl-circle"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E9%BB%83%E6%B5%A6%E6%B1%9F%E9%81%8A%E8%88%B9.jpg" alt="黃浦江遊船" loading="lazy"><figcaption>黃浦江遊船<small>上海</small></figcaption></figure><figure class="hl-circle"><img src="2026.9.17%20(%E9%80%B1%E5%9B%9B)/%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E.jpg" alt="大理古城" loading="lazy"><figcaption>大理古城<small>大理</small></figcaption></figure><figure class="hl-circle"><img src="2026.9.18%20(%E9%80%B1%E4%BA%94)/%E9%9B%99%E5%BB%8A%E5%8F%A4%E9%8E%AE.png" alt="雙廊古鎮" loading="lazy"><figcaption>雙廊古鎮<small>大理</small></figcaption></figure><figure class="hl-circle"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%BA%97%E6%B1%9F%E5%A4%A7%E7%A0%94%E5%8F%A4%E5%9F%8E.jpg" alt="麗江大研古城" loading="lazy"><figcaption>麗江大研古城<small>麗江</small></figcaption></figure><figure class="hl-circle"><img src="2026.9.24%20(%E9%80%B1%E5%9B%9B)/%E7%8E%89%E9%BE%8D%E9%9B%AA%E5%B1%B1.jpg" alt="玉龍雪山" loading="lazy"><figcaption>玉龍雪山<small>麗江</small></figcaption></figure><figure class="hl-circle"><img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E6%9D%BE%E8%B4%8A%E6%9E%97%E5%AF%BA.jpg" alt="松贊林寺" loading="lazy"><figcaption>松贊林寺<small>香格里拉</small></figcaption></figure></div></div>
+  </div>
+</section>
+
+<section class="paper pad">
+  <p class="section-kicker">Journey Overview</p>
+  <h2 class="section-title">一路向西南，從水鄉走到雪山</h2>
+  <div class="cover-grid" style="grid-template-columns: 1.3fr .7fr; margin-top: 18px;">
+    <p class="cover-lead" style="max-width:none;">前段以上海的人文街區暖身，中段以大理洱海與麗江古城為核心，後段登上玉龍雪山、走訪虎跳峽與香格里拉，最後由昆明轉機返程。</p>
+    <aside class="route-card">
+      <h3>旅行路線</h3>
+      <div class="route-item"><span class="route-num">1</span><div><b>上海</b><small>9/12–9/16</small></div></div><div class="route-item"><span class="route-num">2</span><div><b>大理</b><small>9/16–9/19</small></div></div><div class="route-item"><span class="route-num">3</span><div><b>麗江</b><small>9/19–9/25</small></div></div><div class="route-item"><span class="route-num">4</span><div><b>香格里拉</b><small>9/25–9/26</small></div></div><div class="route-item"><span class="route-num">5</span><div><b>昆明</b><small>9/26–9/27</small></div></div>
+    </aside>
+  </div>
+</section>
+
+<section class="paper pad"><p class="section-kicker">Accommodation</p><h2 class="section-title">住宿一覽</h2><div class="stay-grid"><div class="stay-card"><span class="stay-icon">🏨</span><b>City home 豫園店</b><small>9/12 · 1 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>唯梵洛桑高屋端公寓</b><small>9/13 – 9/15 · 3 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>夏茉藍灣海景美宿</b><small>9/16 – 9/17 · 2 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>嶼見海</b><small>9/18 · 1 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>井上屋民宿</b><small>9/19 – 9/22 · 4 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>白沙寂山 Clear Niew 日照金山民宿</b><small>9/23 – 9/24 · 2 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>阔野此间</b><small>9/25 · 1 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>龚禧里·禧见酒店</b><small>9/26 · 1 晚</small></div></div></section>
+
+<section class="paper chapter">
+      <header class="chapter-head">
+        <img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E9%BB%83%E6%B5%A6%E6%B1%9F%E9%81%8A%E8%88%B9.jpg" alt="上海｜城市漫遊">
+        <div class="chapter-shade"></div>
+        <div class="chapter-heading">
+          <span class="chapter-no">CHAPTER 01 · 9/12 – 9/16</span>
+          <h2>上海｜城市漫遊</h2>
+          <p>古典園林、梧桐街區與江南水鄉，作為雲南旅程的序章。</p>
+        </div>
+      </header>
+      
+      <div class="days">
+        <div class="food-card"><h3>🍜 在地美食</h3><div class="food-row"><b>生煎包</b><span>底部煎得金黃酥脆、湯汁鮮美的上海經典小吃。</span></div><div class="food-row"><b>蟹殼黃</b><span>層層酥皮夾著蔥油或豆沙餡的傳統點心，因外型神似蟹殼而得名。</span></div><div class="food-row"><b>紅燒獅子頭</b><span>以豬肉剁製的大肉丸燉煮而成，是本幫菜代表菜色之一。</span></div><div class="food-row"><b>蔥油拌麵</b><span>簡單卻經典的上海家常麵食，蔥香與醬香交織。</span></div></div>
+        <article class="day">
+      <div class="date-badge"><strong>9/12</strong><span>週六</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>啟程．抵達上海</h3>
+          <span class="city-tag">上海</span>
+        </div>
+        <span class="stay">🏨 City home 豫園店</span>
+        <div class="transport">➜ ✈ 松山 T1 17:15 → 虹橋 T1 18:55</div>
+        <div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>搭機從松山機場（17:15）飛往上海虹橋機場（18:55）</span><span>入住飯店</span></div><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.12%20(%E9%80%B1%E5%85%AD)/%E8%B1%AB%E5%9C%92%E5%A4%9C%E6%99%AF.jpg" alt="豫園夜景" loading="lazy"></div>
+      <div class="spot-copy"><h4>豫園夜景</h4><p>豫園始建於明代嘉靖年間（16世紀中葉），由當時的四川布政使潘允端所建，耗時近二十年打造，是江南古典園林的代表作之一。園內以黃石假山、九曲迴廊、荷花池與亭台樓閣層層堆疊，展現「雖由人作、宛自天開」的造園哲學，2001年更被列為全國重點文物保護單位。入夜後，園區周邊仿古建築群掛起成排紅燈籠，飛簷翹角在燈光下更顯立體，是許多旅人抵達上海後的第一站夜景。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/13</strong><span>週日</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>老城廂．外灘水岸</h3>
+          <span class="city-tag">上海</span>
+        </div>
+        <span class="stay">🏨 唯梵洛桑高屋端公寓</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E8%B1%AB%E5%9C%92%E7%99%BD%E5%A4%A9.jpg" alt="豫園白天" loading="lazy"></div>
+      <div class="spot-copy"><h4>豫園（白天）</h4><p>與夜晚的絢麗不同，白天的豫園更能細看造園工藝：大假山堆疊玲瓏剔透，魚樂榭、點春堂、玉華堂等建築各有典故，牆頭的龍形雕塑「龍牆」更是江南園林少見的裝飾手法。全園佔地約二萬平方公尺，動線曲折迂迴，移步換景間處處是框景與借景的巧思，1961年起對外開放，現為全國重點文物保護單位，很適合放慢腳步細細品味。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E5%9F%8E%E9%9A%8D%E5%BB%9F.jpg" alt="城隍廟商圈" loading="lazy"></div>
+      <div class="spot-copy"><h4>城隍廟商圈</h4><p>上海城隍廟主祀秦裕伯，明永樂年間由知縣張守約奏請敕封，自此成為上海城的信仰中心，香火延續至今。廟宇周邊在清末民初逐漸發展成商業聚落，如今飛簷翹角的仿古建築群內開滿老字號小吃店、銀樓與伴手禮鋪，南翔饅頭店、綠波廊等百年名店都在此，是體驗老上海市井生活最濃縮的一站。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E5%8D%97%E4%BA%AC%E6%AD%A5%E8%A1%8C%E8%A1%97.jpg" alt="南京東路步行街" loading="lazy"></div>
+      <div class="spot-copy"><h4>南京東路步行街</h4><p>南京東路自19世紀末起便是上海最繁華的商業街，當年「大新」「永安」「先施」「新新」四大百貨公司在此爭奇鬥艷，奠定了「中華商業第一街」的地位。1999年全線改為步行街後，全長約1.6公里的街道兩側百年老字號與現代品牌並陳，入夜霓虹燈牌與人潮交織，仍是感受上海城市脈動最直接的地方。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E5%9C%93%E6%98%8E%E5%9C%92%E8%B7%AF.jpg" alt="外灘源．圓明園路" loading="lazy"></div>
+      <div class="spot-copy"><h4>外灘源．圓明園路</h4><p>外灘源指外灘北端、蘇州河匯入黃浦江一帶，19世紀中葉起因鄰近英國領事館而發展成各國領事館、教堂與洋行的聚集地，被視為「上海城市之根」。圓明園路是這一區域少數保留原始街廓的街道，兩側磚紅色歷史建築多建於1920年代前後，風格低調而氛圍靜謐，與外灘主幹道的喧鬧形成對比。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E5%A4%96%E7%99%BD%E6%B8%A1%E6%A9%8B.jpg" alt="外白渡橋" loading="lazy"></div>
+      <div class="spot-copy"><h4>外白渡橋</h4><p>外白渡橋建於1908年，是中國現存最早、也是規模最大的全鋼結構鉚接桁架橋，橫跨蘇州河匯入黃浦江之處。橋名眾說紛紜，較普遍的說法是早年此處曾設收費擺渡，後改建免費橋樑，「白渡」即取「不需付費即可渡河」之意。這座橋不僅是重要交通樞紐，更因外形優雅而成為上海最具代表性的近代工業遺產之一，常出現在老上海電影與明信片中。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E5%A4%96%E7%81%98%E6%BA%90.png" alt="外灘" loading="lazy"></div>
+      <div class="spot-copy"><h4>外灘</h4><p>外灘沿黃浦江西岸展開約1.5公里，是上海開埠後最早開發的租界區域，兩側矗立著1920至1930年代興建的哥德式、巴洛克式與新古典主義風格建築群，涵蓋銀行、洋行與飯店等超過二十幢歷史建築，被稱為「萬國建築博覽群」。與江對岸陸家嘴的現代摩天樓遙相對望，一江之隔展現百年上海從租界到國際金融中心的城市變遷。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E9%BB%83%E6%B5%A6%E6%B1%9F%E9%81%8A%E8%88%B9.jpg" alt="黃浦江遊船" loading="lazy"></div>
+      <div class="spot-copy"><h4>黃浦江遊船</h4><p>搭乘遊船是欣賞外灘天際線最完整的方式，從水面可同時將外灘歷史建築群與浦東東方明珠、金茂大廈、上海中心等地標盡收眼底。夜間遊船燈光倒映江面，兩岸新舊建築交相輝映，是體驗「一江兩岸」上海城市美學最經典的方式之一。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/14</strong><span>週一</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>梧桐街區．宮廷宴</h3>
+          <span class="city-tag">上海</span>
+        </div>
+        <span class="stay">🏨 唯梵洛桑高屋端公寓</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.14%20(%E9%80%B1%E4%B8%80)/%E5%BC%B5%E5%9C%92%EF%BC%88%E7%9F%B3%E5%BA%AB%E9%96%80%E8%A1%97%E5%8D%80%EF%BC%89.jpg" alt="張園．石庫門街區" loading="lazy"></div>
+      <div class="spot-copy"><h4>張園．石庫門街區</h4><p>張園原名「張氏味蒓園」，19世紀末由商人張叔和購入擴建，一度是上海最大的私家園林兼公共游樂場，曾舉辦上海第一場電影放映與多場社會名流聚會，見證了近代上海社會的摩登風貌。園林後逐漸改建為石庫門里弄住宅群，保留了上海特有的中西合璧建築形式——磚牆立面搭配天井院落。近年張園歷經修復活化，轉型為結合歷史建築保存與時尚品牌快閃店的商業街區，新舊交融的場景也讓它成為熱門拍攝景點。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.14%20(%E9%80%B1%E4%B8%80)/%E8%88%88%E6%A5%AD%E5%A4%AA%E5%8F%A4%E5%8C%AF.jpg" alt="興業太古匯（LV巨輪）" loading="lazy"></div>
+      <div class="spot-copy"><h4>興業太古匯（LV巨輪）</h4><p>興業太古匯座落於南京西路商圈精華地段，以保留張園歷史建築群為核心特色，將老上海里弄與國際精品店、餐飲品牌結合，是近年上海「新舊共生」商業開發的代表案例之一。品牌LV曾在此打造巨型郵輪造型快閃店，一度吸引大批人潮朝聖拍照，也讓這裡成為時尚愛好者必訪的地標。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.14%20(%E9%80%B1%E4%B8%80)/%E6%AD%A6%E5%BA%B7%E5%A4%A7%E6%A8%93.jpg" alt="武康大樓" loading="lazy"></div>
+      <div class="spot-copy"><h4>武康大樓</h4><p>武康大樓原名諾曼第公寓，建於1924年，由旅居上海的匈牙利建築師鄔達克設計，是上海最早的外廊式公寓大樓之一。大樓因基地為三角形街角，順勢設計成船艏造型，八層樓高的弧形立面搭配券廊式陽台，是海派建築的經典之作。座落於武康路與淮海中路交會口，是上海梧桐區最具代表性的地標，也是攝影愛好者朝聖的熱門角度。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.14%20(%E9%80%B1%E4%B8%80)/%E7%94%B0%E5%AD%90%E5%9D%8A.jpg" alt="田子坊" loading="lazy"></div>
+      <div class="spot-copy"><h4>田子坊</h4><p>田子坊原是1920至1930年代典型的上海石庫門里弄住宅群，弄堂縱橫、建築密集。2000年代起，藝術家陳逸飛等人陸續進駐設立工作室，帶動周邊居民將老屋改造成畫廊、設計店與咖啡館，逐漸發展成融合藝術、文創與生活風格的特色街區。狹窄弄堂中新舊交錯的空間感，是體驗上海里弄文化轉型最生動的案例。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.14%20(%E9%80%B1%E4%B8%80)/%E5%AE%AE%E5%BB%B7%E5%AE%B4.jpg" alt="宮廷宴" loading="lazy"></div>
+      <div class="spot-copy"><h4>宮廷宴</h4><p>宮廷宴以清代宮廷飲食文化為發想主題，將傳統滿漢全席的擺盤美學、宮廷服飾與樂舞表演融入現代餐飲體驗，賓客可穿著仿古服飾入席，搭配編鐘雅樂與宮廷舞蹈表演，感受一場沉浸式的歷史情境劇。菜色講究色香味俱全的擺盤藝術，是將歷史文化轉化為五感體驗的特色餐飲形式。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/15</strong><span>週二</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>朱家角水鄉一日</h3>
+          <span class="city-tag">上海</span>
+        </div>
+        <span class="stay">🏨 唯梵洛桑高屋端公寓</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>搭滬朱高速快線前往朱家角</span></div><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.15%20(%E9%80%B1%E4%BA%8C)/%E6%9C%B1%E5%AE%B6%E8%A7%92.jpg" alt="朱家角" loading="lazy"></div>
+      <div class="spot-copy"><h4>朱家角古鎮</h4><p>朱家角古鎮歷史可追溯至明萬曆年間，因漕運與市集貿易而興盛，是上海近郊保存最完整的江南水鄉古鎮之一，素有「上海威尼斯」之稱。鎮內河港縱橫交錯，九座風格各異的古橋橫跨其間，沿河兩岸白牆黛瓦的民居鱗次櫛比，至今仍保留著典型的江南水鄉生活樣貌，是遠離市區喧囂、感受慢步調水鄉風情的熱門去處。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.15%20(%E9%80%B1%E4%BA%8C)/%E6%94%BE%E7%94%9F%E6%A9%8B.jpg" alt="放生橋" loading="lazy"></div>
+      <div class="spot-copy"><h4>放生橋</h4><p>放生橋建於明代萬曆年間、清嘉慶年間重修，是朱家角古鎮最高、最長的五孔石拱橋，全長約70公尺。橋名源自附近寺廟僧人常在此放生積德的習俗，如今仍可見遊客在橋邊放生錦鯉祈福。登上橋頂視野開闊，可俯瞰漕港河兩岸古鎮屋瓦與往來船隻，是朱家角最具代表性的地標景觀。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.15%20(%E9%80%B1%E4%BA%8C)/%E5%8C%97%E5%A4%A7%E8%A1%97%E8%80%81%E8%A1%97.jpg" alt="北大街老街" loading="lazy"></div>
+      <div class="spot-copy"><h4>北大街老街</h4><p>北大街是朱家角古鎮內最古老、保存最完整的一條老街，全長僅約800公尺，卻密集分佈著明清時期的商鋪建築與老字號店家，包括醬園、茶館與手工藝品店。石板路面歷經歲月打磨顯得溫潤光滑，兩側建築保留木構門面與馬頭牆，是感受水鄉市集生活氣息最濃厚的一段街區。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.15%20(%E9%80%B1%E4%BA%8C)/%E6%90%AD%E8%88%B9%E9%81%8A%E6%B2%B3.jpg" alt="搭船遊河" loading="lazy"></div>
+      <div class="spot-copy"><h4>搭船遊河</h4><p>乘坐傳統手搖櫓船遊覽漕港河，是體驗江南水鄉最經典的方式之一。船夫搖櫓緩緩前行，河道兩岸古鎮建築、石橋與垂柳的倒影隨波盪漾，偶爾能聽見船夫哼唱的江南小調，讓人彷彿穿越回舊時光的水鄉歲月。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>返回市區</span></div><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.15%20(%E9%80%B1%E4%BA%8C)/%E4%B8%8A%E6%B5%B7%E6%96%B0%E5%A4%A9%E5%9C%B0.jpeg" alt="新天地廣場．新天地北里" loading="lazy"></div>
+      <div class="spot-copy"><h4>新天地廣場．新天地北里</h4><p>新天地由中共一大會址周邊的石庫門里弄改建而成，保留了磚牆立面、觀音兜山牆與弄堂格局等上海特有建築語彙，內部則巧妙置入時尚酒吧、精品餐廳與國際品牌店。這種「外殼保留、內裡創新」的改造模式，讓新天地成為上海城市更新的指標案例，也是體驗新舊上海交融最鮮明的地方。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/16</strong><span>週三</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>外灘晨光．飛往大理</h3>
+          <span class="city-tag">上海→大理</span>
+        </div>
+        <span class="stay">🏨 夏茉藍灣海景美宿</span>
+        <div class="transport">➜ ✈ 浦東 T1 16:45 → 大理鳳儀 20:30</div>
+        <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.16%20(%E9%80%B1%E4%B8%89)/%E4%B8%8A%E6%B5%B7%E5%A4%96%E7%81%98.jpg" alt="上海外灘" loading="lazy"></div>
+      <div class="spot-copy"><h4>上海外灘（晨景）</h4><p>清晨的外灘遊客較少，晨跑與太極拳的當地居民取代了觀光人潮，能更從容地欣賞沿岸萬國建築群與浦東天際線在柔和晨光中的景色。少了夜晚的霓虹喧鬧，白天的外灘更能看清每棟歷史建築的細部雕飾與立面工藝，是外灘截然不同於夜晚的另一種寧靜風貌。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>準備前往機場（國內線提早2小時）</span><span>浦東機場飛往大理鳳儀</span><span>已安排包車接送</span></div></div>
+      </div>
+    </article>
+      </div>
+    </section>
+<section class="paper chapter">
+      <header class="chapter-head">
+        <img src="2026.9.17%20(%E9%80%B1%E5%9B%9B)/%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E.jpg" alt="大理｜風花雪月">
+        <div class="chapter-shade"></div>
+        <div class="chapter-heading">
+          <span class="chapter-no">CHAPTER 02 · 9/17 – 9/19</span>
+          <h2>大理｜風花雪月</h2>
+          <p>蒼山為屏、洱海如鏡，循白族村落與古城慢慢旅行。</p>
+        </div>
+      </header>
+      <div class="chapter-map">
+      <img src="%E5%A4%A7%E7%90%86%E5%9C%B0%E5%9C%96.jpg" alt="大理｜風花雪月路線圖">
+      <span class="chapter-map-cap">大理路線圖</span>
+    </div>
+      <div class="days">
+        <div class="food-card"><h3>🍜 在地美食</h3><div class="food-row"><b>喜洲粑粑</b><span>白族傳統麵餅，鹹甜口味皆有，現烤現吃外酥內軟。</span></div><div class="food-row"><b>乳扇</b><span>白族特色乳製品，烤或炸至微焦，沾玫瑰糖粉風味獨特。</span></div><div class="food-row"><b>砂鍋魚</b><span>以洱海鮮魚燉煮的白族家常菜，湯頭鮮甜。</span></div><div class="food-row"><b>白族三道茶</b><span>「一苦二甜三回味」，是白族待客的傳統茶禮。</span></div></div>
+        <article class="day">
+      <div class="date-badge"><strong>9/17</strong><span>週四</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>崇聖寺三塔．大理古城</h3>
+          <span class="city-tag">大理</span>
+        </div>
+        <span class="stay">🏨 夏茉藍灣海景美宿</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.17%20(%E9%80%B1%E5%9B%9B)/%E5%B4%87%E8%81%96%E5%AF%BA%E4%B8%89%E5%A1%94.jpg" alt="崇聖寺三塔" loading="lazy"></div>
+      <div class="spot-copy"><h4>崇聖寺三塔</h4><p>崇聖寺三塔始建於南詔國時期（約9世紀），是大理國「以佛立國」的重要象徵，古稱「佛都」的大理曾建有上千座寺院與佛塔，三塔便是碩果僅存的代表。三塔呈品字形排列，一大二小，主塔千尋塔高69公尺，為十六級密簷式空心磚塔，兩座小塔則為八角形磚塔，歷經千年地震仍屹立不搖，展現古代高超的建築工藝。三塔背倚蒼山十九峰、面朝洱海，倒映水中的畫面是大理最經典的歷史地標景觀。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.17%20(%E9%80%B1%E5%9B%9B)/%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E.jpg" alt="大理古城" loading="lazy"></div>
+      <div class="spot-copy"><h4>大理古城</h4><p>大理古城在南詔、大理國舊城基礎上發展而成，現存城牆格局為明洪武年間重建，城池呈方形棋盤式佈局，青石板街道縱橫交錯。城內五華樓曾是南詔王室閱兵與宴請使節之所，現為古城地標之一；清末民初因外國傳教士與商人進駐而興起的洋人街，則融合中西文化氛圍。古城至今仍是白族人的生活中心，青瓦白牆的傳統民居與熱鬧的市集交織出濃厚的多元文化風貌。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.17%20(%E9%80%B1%E5%9B%9B)/%E7%A3%BB%E6%BA%AAS%E7%81%A3.jpg" alt="磻溪S灣" loading="lazy"></div>
+      <div class="spot-copy"><h4>磻溪S灣</h4><p>環海西路是環繞洱海西岸的觀光公路，磻溪村附近一段因湖岸線自然彎曲成優美的S形而得名，公路、湖水與遠方蒼山層疊的畫面構成大理最具代表性的公路風景之一。這段路線也是熱門的單車與電動車騎行路段，許多人選擇租車沿著洱海西岸慢慢騎行，感受「風花雪月」的悠閒步調。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.17%20(%E9%80%B1%E5%9B%9B)/%E5%96%9C%E6%B4%B2%E5%8F%A4%E9%8E%AE.avif" alt="喜洲古鎮" loading="lazy"></div>
+      <div class="spot-copy"><h4>喜洲古鎮</h4><p>喜洲是南詔國發源地之一，歷史上曾是滇西商貿重鎮，白族商幫「喜洲商幫」在近代雲南商業史上頗具影響力。鎮內保留大量白族傳統民居，以嚴家大院為代表的「三坊一照壁」「四合五天井」建築格局展現精湛的磚雕、木雕與彩繪工藝，照壁上的書法題字也別具文化意涵。喜洲同時以現烤喜洲粑粑聞名，鹹甜口味皆有，是遊覽古鎮時不可錯過的在地小吃。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.17%20(%E9%80%B1%E5%9B%9B)/%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E%E5%A4%9C%E5%B8%82.jpg" alt="大理古城夜市" loading="lazy"></div>
+      <div class="spot-copy"><h4>大理古城夜市</h4><p>夜幕降臨後，大理古城的復興路與人民路一帶攤販林立，白族扎染、銀器等手工藝品與各式滇味小吃交織，街頭藝人的現場演唱更為夜晚增添悠閒氛圍。與白天古城的市井生活不同，夜市展現出大理作為「文青與背包客聖地」的另一種鬆弛活力，也是許多旅人流連忘返的夜晚時光。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/18</strong><span>週五</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>童話山海．雙廊古鎮</h3>
+          <span class="city-tag">大理</span>
+        </div>
+        <span class="stay">🏨 嶼見海</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>前往童話山海</span></div><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.18%20(%E9%80%B1%E4%BA%94)/%E7%AB%A5%E8%A9%B1%E5%B1%B1%E6%B5%B7.webp" alt="童話山海" loading="lazy"></div>
+      <div class="spot-copy"><h4>童話山海</h4><p>童話山海是近年在洱海東岸興起的網紅打卡景點，以純白色系建築搭配湖景與遠山為背景，簡約唯美的畫面風格宛如童話故事場景而得名。園區內設有多個造景拍照點，是社群媒體上大理旅遊照片的熱門取景地之一。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.18%20(%E9%80%B1%E4%BA%94)/%E6%96%87%E7%AD%86%E6%9D%91.avif" alt="文筆村" loading="lazy"></div>
+      <div class="spot-copy"><h4>文筆村</h4><p>文筆村是洱海東岸典型的白族漁村，因鄰近文筆山而得名，沿湖修築的彩虹步道與臨湖而建的白牆建築群，提供眺望蒼山洱海全景的絕佳視角。這一帶保留較原始的漁村生活樣貌，與西岸熱鬧的旅遊開發形成對比，適合喜歡尋幽訪靜的旅人。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>前往飯店放行李休息</span><span>前往雙廊</span></div><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.18%20(%E9%80%B1%E4%BA%94)/%E9%9B%99%E5%BB%8A%E5%8F%A4%E9%8E%AE.png" alt="雙廊古鎮" loading="lazy"></div>
+      <div class="spot-copy"><h4>雙廊古鎮</h4><p>雙廊古鎮舊稱「栓廊」，因洱海最大的兩座半島玉幾島與長育島在此相依相偎而得名，有「蒼洱風光第一鎮」之美譽。古鎮緊貼洱海東北岸而建，白族傳統民居與近年興起的現代海景客棧並存，畫家楊麗萍的「太陽宮」與「月亮宮」也座落於此，為古鎮增添藝術氣息。清晨可在此欣賞洱海日出與蒼山雲霧繚繞的絕景，是環海旅程中最富詩意的一站。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/19</strong><span>週六</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>沙溪古鎮．前往麗江</h3>
+          <span class="city-tag">大理→麗江</span>
+        </div>
+        <span class="stay">🏨 井上屋民宿（有三輪車接送行李）</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>在飯店吃早餐看日出</span><span>前往沙溪古鎮</span></div></div><div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>前往麗江古城</span></div><div class="spot-grid"><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.19%20(%E9%80%B1%E5%85%AD)/%E6%B2%99%E6%BA%AA%E5%8F%A4%E9%8E%AE.jpg" alt="沙溪古鎮" loading="lazy"><img src="2026.9.19%20(%E9%80%B1%E5%85%AD)/%E6%B2%99%E6%BA%AA%E5%8F%A4%E9%8E%AE1.jpg" alt="沙溪古鎮" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>沙溪古鎮</h4><p>沙溪古鎮位於劍川縣，是茶馬古道上目前僅存且保存最完好的集市古鎮，明清時期曾是滇藏商貿往來、馬幫歇腳的重要驛站。古鎮核心寺登街四方街周邊保留興教寺、古戲台、玉津橋與馬店建築群，完整呈現當年「一街、一寺、一戲台」的市集格局，2001年更被世界紀念性建築基金會列入「值得關注的101個世界瀕危建築遺址」。近年因電視劇《去有風的地方》在此取景而聲名遠播，寧靜質樸的古鎮氛圍與周邊稻田景緻，讓它成為想遠離喧囂旅人的心頭好。</p></div>
+    </article></div></div>
+      </div>
+    </article>
+      </div>
+    </section>
+<section class="paper chapter">
+      <header class="chapter-head">
+        <img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%BA%97%E6%B1%9F%E5%A4%A7%E7%A0%94%E5%8F%A4%E5%9F%8E.jpg" alt="麗江｜古城與雪山">
+        <div class="chapter-shade"></div>
+        <div class="chapter-heading">
+          <span class="chapter-no">CHAPTER 03 · 9/20 – 9/24</span>
+          <h2>麗江｜古城與雪山</h2>
+          <p>在納西古城的屋瓦間散步，也在雪山下留下此行最重要的紀念。</p>
+        </div>
+      </header>
+      
+      <div class="days">
+        <div class="food-card"><h3>🍜 在地美食</h3><div class="food-row"><b>麗江粑粑</b><span>納西族傳統麵餅，分甜鹹兩種口味，酥香可口。</span></div><div class="food-row"><b>雞豆涼粉</b><span>以雞豆澱粉製成的納西小吃，可涼拌也可油煎。</span></div><div class="food-row"><b>麗江臘排骨火鍋</b><span>以醃製臘排骨為湯底的鍋物，是麗江冬季暖胃首選。</span></div><div class="food-row"><b>酥油茶</b><span>藏族與納西族常見飲品，鹹香濃郁，適合高原氣候飲用。</span></div></div>
+        <article class="day">
+      <div class="date-badge"><strong>9/20</strong><span>週日</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>麗江古城巡禮</h3>
+          <span class="city-tag">麗江</span>
+        </div>
+        <span class="stay">🏨 井上屋民宿</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>東巴谷日照金山（視天氣）</span></div><div class="spot-grid"><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%BA%97%E6%B1%9F%E5%A4%A7%E7%A0%94%E5%8F%A4%E5%9F%8E.jpg" alt="麗江大研古城" loading="lazy"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%BA%97%E6%B1%9F%E5%A4%A7%E7%A0%94%E5%8F%A4%E5%9F%8E%201.webp" alt="麗江大研古城" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>麗江大研古城</h4><p>大研古城（麗江古城）始建於宋末元初，是納西族土司木氏經營數百年的政治文化中心，1997年因「保存完好的少數民族古城與活態文化」列入世界文化遺產。古城依山傍水而建，玉泉水系從城北引入，分成無數支流穿街繞巷，形成「家家流水、戶戶垂柳」的獨特水城景觀。木造民居保留納西族「三坊一照壁」「四合五天井」的建築特色，青石板街道歷經數百年人車踩踏，呈現溫潤的光澤紋理。與多數方正對稱的中國古城不同，大研古城的街巷格局自由不對稱，被認為是研究少數民族城市規劃的重要範本。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E5%BF%A0%E7%BE%A9%E5%B8%82%E5%A0%B4.png" alt="忠義市場" loading="lazy"></div>
+      <div class="spot-copy"><h4>忠義市場</h4><p>忠義市場是麗江古城內歷史最悠久的傳統市場，緊鄰四方街，自古便是古城居民採買生活所需的中心。市場內販售當地新鮮食材、雲南特色香料、野生菌菇與納西族手工藝品，攤商多為本地納西族居民，是觀察麗江日常生活最直接、最貼近庶民的窗口，也能在此發掘不少道地小吃攤。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E5%9B%9B%E6%96%B9%E8%A1%97.jpeg" alt="四方街" loading="lazy"></div>
+      <div class="spot-copy"><h4>四方街</h4><p>四方街是麗江古城的中心廣場，自古便是茶馬古道上重要的商貿集散地，因形狀方正而得名。四條主要街道由此向外放射延伸，串連起古城各個角落，是古城人潮最密集、也最容易迷路的地標。廣場周邊環繞著酒吧、餐廳與紀念品店，白天熙來攘往，夜晚則燈籠高掛、樂聲不斷，是感受古城日夜不同風貌的最佳觀察點。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E6%9C%A8%E5%BA%9C.jpg" alt="木府" loading="lazy"></div>
+      <div class="spot-copy"><h4>木府</h4><p>木府是麗江世襲土司木氏家族的衙署建築群，始建於明代，木氏土司自元代起統治麗江地區長達470餘年，因忠於朝廷而獲賜「木」姓（取「未」加一橫，象徵不能稱王之意）。建築群仿故宮格局興建，中軸對稱、殿宇重重，融合中原宮殿建築的莊嚴與納西族的地方特色，因此有「北有故宮、南有木府」的美譽。現為麗江歷史文化博物館，展示納西族東巴文化與土司制度的珍貴文物。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E5%A4%A7%E6%B0%B4%E8%BB%8A.jpg" alt="大水車" loading="lazy"></div>
+      <div class="spot-copy"><h4>大水車</h4><p>大水車座落於古城入口獅子山下，由兩座並列的巨型木製水車組成，是麗江古城重建與整治後新增的地標景觀，也是絕大多數遊客進入古城拍照留念的第一站。水車緩緩轉動、流水潺潺，搭配後方牌樓「麗江古城」四字題字，已成為麗江旅遊最具代表性的視覺符號之一。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E7%8D%85%E5%AD%90%E5%B1%B1%E8%90%AC%E5%8F%A4%E6%A8%93.jpg" alt="獅子山．萬古樓" loading="lazy"></div>
+      <div class="spot-copy"><h4>獅子山．萬古樓</h4><p>獅子山是俯瞰麗江古城全景的制高點，登山步道沿途可見古城層疊的灰瓦屋頂與縱橫水系。山頂的萬古樓為仿古重建建築，樓高33公尺、共21層飛簷，由多根珍貴楠木立柱支撐，是麗江古城修復工程的代表作之一。從樓頂遠眺，晴天時可將玉龍雪山雪峰與古城全景盡收眼底，是麗江最壯闊的觀景平台。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E5%A4%A7%E7%A0%94%E8%8A%B1%E5%B7%B7.png" alt="大研花巷" loading="lazy"></div>
+      <div class="spot-copy"><h4>大研花巷</h4><p>大研花巷是古城內近年新興的特色巷弄，以大量花卉造景妝點傳統納西民居的屋簷、牆面與窗台，四季更迭種植不同花種，將原本樸素的古城巷弄轉化為繽紛的拍照場景，是近年社群媒體上麗江旅遊照片的熱門打卡地之一。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%BA%97%E6%B1%9F%E5%8D%83%E5%8F%A4%E6%83%85.jpg" alt="麗江千古情" loading="lazy"></div>
+      <div class="spot-copy"><h4>麗江千古情</h4><p>《麗江千古情》是雲南知名的大型主題公園演出，以雲南多民族歷史文化為主軸，透過大型舞台特效、聲光科技與數百位演員的歌舞表演，重現茶馬古道商旅、木氏土司統治、東巴文化與納西族殉情傳說等歷史場景，是了解雲南多元民族文化脈絡的沉浸式體驗。</p></div>
+    </article><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%85%92%E5%90%A7%E8%A1%97.jpg" alt="酒吧街" loading="lazy"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%85%92%E5%90%A7%E8%A1%97%201.jpg" alt="酒吧街" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>酒吧街</h4><p>麗江古城內沿河而設的酒吧街，是古城夜生活的核心地帶，兩岸酒吧林立、燈籠高掛，駐唱歌手的現場演出此起彼落，與白天古樸寧靜的街景形成強烈對比。這種「音樂麗江」的夜晚氛圍，也是許多旅人對麗江古城最深刻的記憶之一。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/21</strong><span>週一</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>白沙古鎮．束河古鎮</h3>
+          <span class="city-tag">麗江</span>
+        </div>
+        <span class="stay">🏨 井上屋民宿</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.21%20(%E9%80%B1%E4%B8%80)/%E7%99%BD%E6%B2%99%E5%8F%A4%E9%8E%AE.jpeg" alt="白沙古鎮" loading="lazy"><img src="2026.9.21%20(%E9%80%B1%E4%B8%80)/%E7%99%BD%E6%B2%99%E5%8F%A4%E9%8E%AE2.jpg" alt="白沙古鎮" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>白沙古鎮</h4><p>白沙古鎮是納西族在麗江壩最早的聚居地之一，也是木氏土司政權的發源地，早於大研古城便已建鎮。鎮內白沙壁畫融合漢傳佛教、藏傳佛教與道教元素，繪製年代橫跨明清兩代，是研究納西族宗教藝術融合的重要文物。街道保留質樸原始的生活樣貌，遊客較大研古城稀少，抬頭常能望見玉龍雪山雪峰近在眼前，別有一番寧靜之美。</p></div>
+    </article><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.21%20(%E9%80%B1%E4%B8%80)/%E6%9D%9F%E6%B2%B3%E5%8F%A4%E9%8E%AE.jpg" alt="束河古鎮" loading="lazy"><img src="2026.9.21%20(%E9%80%B1%E4%B8%80)/%E6%9D%9F%E6%B2%B3%E5%8F%A4%E9%8E%AE2.jpeg" alt="束河古鎮" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>束河古鎮</h4><p>束河古鎮是茶馬古道上的重要驛站，納西語稱為「紹塢」，意為「高峰之下的村寨」。相較於商業氣息濃厚的大研古城，束河保留更多原始的納西族聚落樣貌，青龍河穿鎮而過，九鼎龍潭清澈見底，石橋、老院落與水碓磨坊點綴其間，步調更為寧靜舒緩，適合喜歡慢遊細賞的旅人。</p></div>
+    </article><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.21%20(%E9%80%B1%E4%B8%80)/%E8%97%8F%E6%97%8F%E5%85%A8%E5%AE%B6%E7%A6%8F.jpg" alt="藏服全家福" loading="lazy"><img src="2026.9.21%20(%E9%80%B1%E4%B8%80)/%E8%97%8F%E6%97%8F%E5%85%A8%E5%AE%B6%E7%A6%8F%201.jpg" alt="藏服全家福" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>藏服全家福</h4><p>麗江、香格里拉一帶盛行租借傳統藏族或納西族服飾拍照的體驗活動，鮮豔的藏袍搭配銀飾與頭冠，在雪山、古鎮或草原等場景下拍攝全家福，是深度感受少數民族服飾文化、留下獨特旅行紀念的熱門方式，也逐漸成為當地特色的觀光體驗之一。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>挑選婚紗</span></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/22</strong><span>週二</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>婚紗拍攝日</h3>
+          <span class="city-tag">麗江</span>
+        </div>
+        <span class="stay">🏨 井上屋民宿</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>拍婚紗</span></div><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.22%20(%E9%80%B1%E4%BA%8C)/%E9%BB%91%E9%BE%8D%E6%BD%AD%E5%85%AC%E5%9C%92.jpg" alt="黑龍潭公園" loading="lazy"></div>
+      <div class="spot-copy"><h4>黑龍潭公園</h4><p>黑龍潭公園建於清乾隆二年（1737年），是麗江古城水系的發源地之一，玉泉水由此流入古城，滋養了「家家流水」的水城景觀。園內五孔橋、得月樓與玉龍雪山倒影相映成趣，晴天無風時雪山清晰倒映潭面，構成麗江最經典的明信片畫面。園內另有明代木氏土司修建的解脫林（現為東巴文化博物館），是深入認識納西東巴文化的重要據點，也是熱門的婚紗攝影取景地。</p></div>
+    </article><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.22%20(%E9%80%B1%E4%BA%8C)/%E6%9A%AE%E5%85%89%E6%A3%AE%E6%9E%97.jpg" alt="暮光森林" loading="lazy"><img src="2026.9.22%20(%E9%80%B1%E4%BA%8C)/%E6%9A%AE%E5%85%89%E6%A3%AE%E6%9E%971.jpg" alt="暮光森林" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>暮光森林</h4><p>暮光森林是麗江近郊一片以高聳筆直林木聞名的森林秘境，午後陽光穿過層層樹梢灑落林間，光影斑駁靜謐夢幻，因而得名「暮光森林」。近年因獨特的光影氛圍成為婚紗與藝術寫真拍攝的熱門取景地，尤其午後時分光線最為柔和迷人，是捕捉浪漫畫面的絕佳場景。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/23</strong><span>週三</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>選片．聽花谷</h3>
+          <span class="city-tag">麗江</span>
+        </div>
+        <span class="stay">🏨 白沙寂山 Clear Niew 日照金山民宿</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>選婚紗照片</span></div></div><div class="period"><span class="period-tag">下午</span><div class="spot-grid"><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.23%20(%E9%80%B1%E4%B8%89)/%E8%81%BD%E8%8A%B1%E8%B0%B71.jpg" alt="聽花谷" loading="lazy"><img src="2026.9.23%20(%E9%80%B1%E4%B8%89)/%E8%81%BD%E8%8A%B1%E8%B0%B72.jpeg" alt="聽花谷" loading="lazy"><img src="2026.9.23%20(%E9%80%B1%E4%B8%89)/%E8%81%BD%E8%8A%B1%E8%B0%B73.avif" alt="聽花谷" loading="lazy"><span class="photo-count">3 張</span></div>
+      <div class="spot-copy"><h4>聽花谷</h4><p>聽花谷是玉龍雪山腳下近年開發的高原花海景區，園區種植大片薰衣草、鼠尾草與各式時令花卉，搭配遠方終年積雪的玉龍雪山為背景，紫色花海與雪峰同框的畫面極具視覺張力。園區另設有花海秋千、玻璃廊道等造景設施，是雪山下少見的浪漫花卉主題景觀，近年成為熱門的婚紗與旅拍取景地。</p></div>
+    </article><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.23%20(%E9%80%B1%E4%B8%89)/%E9%BA%97%E6%B1%9F%E5%8F%A4%E5%9F%8E%E5%A4%9C%E6%99%AF.jpg" alt="麗江古城夜景" loading="lazy"><img src="2026.9.23%20(%E9%80%B1%E4%B8%89)/%E9%BA%97%E6%B1%9F%E5%8F%A4%E5%9F%8E%E5%A4%9C%E6%99%AF1.jpg" alt="麗江古城夜景" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>麗江古城（夜遊）</h4><p>選片結束後回到古城，是體驗麗江「夜古城」最好的時機。褪去白天的人潮喧鬧，燈籠、流水與隱約的樂聲交織出更為浪漫靜謐的氛圍，沿著水系隨意漫步，能發現許多白天容易錯過的小店與角落，感受與白天截然不同的古城況味。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/24</strong><span>週四</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>玉龍雪山全日</h3>
+          <span class="city-tag">麗江</span>
+        </div>
+        <span class="stay">🏨 白沙寂山 Clear Niew 日照金山民宿</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.24%20(%E9%80%B1%E5%9B%9B)/%E7%8E%89%E9%BE%8D%E9%9B%AA%E5%B1%B1.jpg" alt="玉龍雪山" loading="lazy"></div>
+      <div class="spot-copy"><h4>玉龍雪山</h4><p>玉龍雪山由十三座雪峰南北縱貫綿延，主峰扇子陡海拔5,596公尺，終年積雪不化，是納西族心中的神山「三多神」化身，也是北半球緯度最低、可搭乘索道抵達的大雪山之一。景區設有大索道可直達海拔4,506公尺的冰川公園，近距離眺望壯闊的冰川地貌與雪峰景觀，但高海拔環境需留意高原反應，建議放慢步調並適度補充水分。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.24%20(%E9%80%B1%E5%9B%9B)/%E9%9B%B2%E6%9D%89%E5%9D%AA.jpg" alt="雲杉坪" loading="lazy"></div>
+      <div class="spot-copy"><h4>雲杉坪</h4><p>雲杉坪藏身於玉龍雪山東麓原始雲杉林間，海拔約3,240公尺，是納西族東巴教信仰中「殉情聖地」的傳說發生地。開闊的高山草甸被茂密雲杉林環繞，抬頭即可仰望玉龍雪山主峰，森林、草地與雪峰層次分明，是玉龍雪山景區內較為靜謐的一段遊覽路線。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.24%20(%E9%80%B1%E5%9B%9B)/%E8%97%8D%E6%9C%88%E8%B0%B7.jpg" alt="藍月谷" loading="lazy"></div>
+      <div class="spot-copy"><h4>藍月谷</h4><p>藍月谷位於玉龍雪山南麓，由雪山融水沿谷地層層匯聚形成多座階梯狀湖泊，因水中富含碳酸鈣等礦物質，加上光線折射，使湖水呈現夢幻的藍綠色澤，被譽為「小九寨」。沿湖棧道可近距離欣賞湖泊、雪山與周邊植被構成的層次畫面，是玉龍雪山景區內最受歡迎的拍照打卡點之一。</p></div>
+    </article><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.24%20(%E9%80%B1%E5%9B%9B)/%E5%8D%B0%E8%B1%A1%E9%BA%97%E6%B1%9F.jpg" alt="印象麗江秀" loading="lazy"></div>
+      <div class="spot-copy"><h4>印象麗江秀</h4><p>《印象麗江》是由張藝謀、王潮歌、樊躍組成的「印象」鐵三角團隊執導，以玉龍雪山海拔3,100公尺的實景山谷為舞台的大型實景演出。演出動員超過500位當地納西族、藏族等少數民族居民參與，透過歌舞重現茶馬古道商旅跋涉、東巴文化祭祀等歷史場景，磅礡的雪山背景與真實的民族情感演繹，是麗江最具指標性的文化演出之一。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="spot-grid"><article class="spot-card no-photo">
+          <div class="spot-copy"><h4>麗江古城</h4><p>回到古城稍作休息整理，讓身體適應一天下來的高海拔行程，也為隔日啟程前往香格里拉養精蓄銳。</p></div>
+        </article></div></div>
+      </div>
+    </article>
+      </div>
+    </section>
+<section class="paper chapter">
+      <header class="chapter-head">
+        <img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E6%9D%BE%E8%B4%8A%E6%9E%97%E5%AF%BA.jpg" alt="香格里拉．昆明．返程">
+        <div class="chapter-shade"></div>
+        <div class="chapter-heading">
+          <span class="chapter-no">CHAPTER 04 · 9/25 – 9/28</span>
+          <h2>香格里拉．昆明．返程</h2>
+          <p>穿越峽谷走入藏地，在寺院金頂與古城月光下結束旅程，循原路轉機回家。</p>
+        </div>
+      </header>
+      
+      <div class="days">
+        <div class="food-card"><h3>🍜 在地美食</h3><div class="food-row"><b>犛牛肉</b><span>高原特色食材，肉質緊實，常做成火鍋或風乾肉乾。</span></div><div class="food-row"><b>松茸</b><span>迪慶州盛產的珍貴菌菇，秋季當季鮮炒或煮湯風味絕佳。</span></div><div class="food-row"><b>青稞酒</b><span>藏族傳統發酵酒，度數溫和，待客時常見。</span></div><div class="food-row"><b>過橋米線</b><span>昆明代表小吃，湯頭滾燙、配料豐富，是滇菜代表之一。</span></div></div>
+        <article class="day">
+      <div class="date-badge"><strong>9/25</strong><span>週五</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>虎跳峽．獨克宗古城．松贊林寺</h3>
+          <span class="city-tag">麗江→香格里拉</span>
+        </div>
+        <span class="stay">🏨 阔野此间</span>
+        
+        <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>搭車前往香格里拉</span></div><div class="spot-grid"><article class="spot-card">
+      <div class="spot-img"><img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E8%99%8E%E8%B7%B3%E5%B3%BD.jpg" alt="虎跳峽" loading="lazy"></div>
+      <div class="spot-copy"><h4>虎跳峽</h4><p>虎跳峽是金沙江在玉龍雪山與哈巴雪山之間切割出的峽谷奇觀，全長約20公里，最窄處江面寬度僅約30公尺，落差達213公尺，是世界上落差最大的峽谷之一，與美國科羅拉多大峽谷齊名。峽谷因傳說中猛虎藉江心巨石一躍而過而得名，江水在狹窄峽谷中奔騰咆哮，站在觀景台可近距離感受磅礡水勢帶來的震撼。</p></div>
+    </article></div></div><div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>搭車前往香格里拉</span></div><div class="spot-grid"><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E7%8D%A8%E5%85%8B%E5%AE%97%E5%8F%A4%E5%9F%8E.jpeg" alt="獨克宗古城" loading="lazy"><img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E7%8D%A8%E5%85%8B%E5%AE%97%E5%8F%A4%E5%9F%8E1.jpeg" alt="獨克宗古城" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>獨克宗古城</h4><p>獨克宗古城建於唐代，是茶馬古道上重要的樞紐城鎮，「獨克宗」在藏語中意為「月光城」，古城格局據傳依據八瓣蓮花與月光城的意象規劃。石板路與夯土白牆的藏式民居沿龜山而建，2014年古城曾發生大火，燒毀部分核心建築，現存建築多為修復重建。龜山公園內矗立著金光閃耀的世界最大轉經筒，重達60餘噸，夜晚點燈後與古城燈火相映，是香格里拉夜晚最具代表性的畫面。</p></div>
+    </article><article class="spot-card multi-photo">
+      <div class="spot-img"><img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E6%9D%BE%E8%B4%8A%E6%9E%97%E5%AF%BA.jpg" alt="松贊林寺" loading="lazy"><img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E6%9D%BE%E8%B4%8A%E6%9E%97%E5%AF%BA1.jpg" alt="松贊林寺" loading="lazy"><span class="photo-count">2 張</span></div>
+      <div class="spot-copy"><h4>噶丹松贊林寺</h4><p>松贊林寺全稱噶丹·松贊林寺，建於清康熙十八年（1679年），由五世達賴喇嘛選址興建，是雲南規模最大的藏傳佛教格魯派（黃教）寺院，藏語意為「三神山之寺」。寺院仿拉薩布達拉宮格局，依山而建，金頂建築群層層疊起，白牆金頂在藍天映襯下氣勢恢弘，因而有「小布達拉宮」之稱。寺內珍藏大量佛教文物與壁畫，仍是滇西北藏傳佛教信眾重要的朝聖中心。</p></div>
+    </article></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/26</strong><span>週六</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>動車赴昆明</h3>
+          <span class="city-tag">香格里拉→昆明</span>
+        </div>
+        <span class="stay">🏨 龚禧里·禧见酒店</span>
+        <div class="transport">➜ 🚄 動車 17:25 → 22:04（香格里拉→昆明）</div>
+        <div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>動車前往昆明（17:25–22:04）</span></div></div>
+      </div>
+    </article><article class="day">
+      <div class="date-badge"><strong>9/27</strong><span>週日</span></div>
+      <div class="day-body">
+        <div class="day-top">
+          <h3>昆明．轉機返台</h3>
+          <span class="city-tag">返程</span>
+        </div>
+        
+        <div class="transport">➜ ✈ 昆明長水 08:05 → 香港 T1 10:25　／　✈ 香港 T1 20:10 → 桃園 T1 22:10</div>
+        <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>昆明長水機場（08:05）飛往香港（10:25）</span></div></div><div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>香港機場（20:10）飛往桃園（22:10）</span></div></div>
+      </div>
+    </article><article class="day">
+          <div class="date-badge"><strong>9/28</strong><span>週一</span></div>
+          <div class="day-body">
+            <div class="day-top"><h3>機動保留日</h3></div>
+            <p class="empty-note">本日尚無固定行程，保留為機動調整日。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+<footer class="paper footer">
+  <div class="filmstrip"><img src="2026.9.12%20(%E9%80%B1%E5%85%AD)/%E8%B1%AB%E5%9C%92%E5%A4%9C%E6%99%AF.jpg" alt="旅程照片" loading="lazy"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E9%BB%83%E6%B5%A6%E6%B1%9F%E9%81%8A%E8%88%B9.jpg" alt="旅程照片" loading="lazy"><img src="2026.9.17%20(%E9%80%B1%E5%9B%9B)/%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E.jpg" alt="旅程照片" loading="lazy"><img src="2026.9.18%20(%E9%80%B1%E4%BA%94)/%E9%9B%99%E5%BB%8A%E5%8F%A4%E9%8E%AE.png" alt="旅程照片" loading="lazy"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%BA%97%E6%B1%9F%E5%A4%A7%E7%A0%94%E5%8F%A4%E5%9F%8E.jpg" alt="旅程照片" loading="lazy"><img src="2026.9.24%20(%E9%80%B1%E5%9B%9B)/%E8%97%8D%E6%9C%88%E8%B0%B7.jpg" alt="旅程照片" loading="lazy"><img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E7%8D%A8%E5%85%8B%E5%AE%97%E5%8F%A4%E5%9F%8E.jpeg" alt="旅程照片" loading="lazy"><img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E6%9D%BE%E8%B4%8A%E6%9E%97%E5%AF%BA.jpg" alt="旅程照片" loading="lazy"></div>
+  <div style="padding-top:24px;">
+    <strong>山海有期，風景正好</strong>
+    <span>2026 SHANGHAI × YUNNAN · PERSONAL TRAVEL EDITION</span>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>
