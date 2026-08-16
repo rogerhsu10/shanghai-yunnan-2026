@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="2026 上海．雲南 17 天旅行手冊，收錄上海、大理、麗江、香格里拉與昆明的行程、實拍照片、景點介紹與在地美食推薦。">
+<meta name="description" content="2026 上海．雲南 17 天旅行手冊，收錄上海、大理、麗江、香格里拉與昆明的行程、景點介紹、在地美食推薦，以及 8 間住宿共 77 張高清實拍相簿。">
 <title>2026 上海．雲南 17 天｜終極旅行手冊</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Noto+Serif+TC:wght@600;700;900&display=swap');
@@ -150,6 +150,58 @@ a { color: inherit; }
   .spot-grid { grid-template-columns: 1fr; }
   .filmstrip { grid-template-columns: repeat(4, 1fr); }
 }
+
+/* ---- Stay gallery（住宿實拍：整齊等高磚格、圖片完整不裁剪） ---- */
+.stays-lead { max-width: 760px; margin: 10px 0 0; color: var(--navy-soft); font-size: 14px; }
+.stay-block { padding-top: 26px; margin-top: 26px; border-top: 1px solid var(--line); }
+.stay-block:first-of-type { padding-top: 22px; }
+.stay-head { display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: center; margin-bottom: 14px; }
+.stay-date { overflow: hidden; border-radius: 14px; color: white; background: var(--navy); text-align: center; box-shadow: 0 8px 18px rgba(22,50,79,.18); }
+.stay-date strong { display: block; padding: 9px 4px 2px; font-family: "Noto Serif TC", serif; font-size: 19px; line-height: 1.1; }
+.stay-date span { display: block; padding: 0 6px 8px; font-size: 11px; font-weight: 800; color: rgba(255,255,255,.72); }
+.stay-meta h3 { margin: 0 0 7px; font-family: "Noto Serif TC", serif; font-size: clamp(17px, 2.3vw, 22px); line-height: 1.3; }
+.stay-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.stay-tags span { border-radius: 99px; padding: 3px 11px; font-size: 11px; font-weight: 800; }
+.stay-tags .t-city { background: var(--red); color: white; }
+.stay-tags .t-line { border: 1px solid var(--line); background: #fbfaf6; color: var(--navy-soft); }
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 10px; }
+.gal-tile { position: relative; display: block; padding: 0; margin: 0; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; border: 1px solid var(--line); border-radius: 14px; background: #e9ecf1; box-shadow: 0 6px 16px rgba(22,50,79,.07); transition: transform .18s ease, box-shadow .18s ease; }
+.gal-tile img { width: 100%; height: 100%; object-fit: contain; }
+.gal-tile:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(22,50,79,.16); }
+.gal-tile:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.gal-tile .n { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 99px; background: rgba(9,25,41,.6); color: white; font-size: 10px; font-weight: 800; letter-spacing: .04em; opacity: 0; transition: opacity .18s ease; }
+.gal-tile:hover .n, .gal-tile:focus-visible .n { opacity: 1; }
+a.stay { text-decoration: none; }
+a.stay:hover { color: var(--red-dark); }
+a.stay-card { display: block; text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+a.stay-card:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(22,50,79,.14); border-color: rgba(200,53,44,.35); }
+a.stay-card .shots { display: block; margin-top: 6px; color: var(--red-dark); font-size: 10.5px; font-weight: 800; }
+
+/* ---- Lightbox（原尺寸高清、完整不裁剪） ---- */
+.lb { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 3vh 3vw; background: rgba(6,16,27,.94); backdrop-filter: blur(3px); }
+.lb[hidden] { display: none; }
+.lb figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 100%; max-height: 100%; }
+.lb img { width: auto; max-width: min(1500px, 94vw); max-height: 84vh; object-fit: contain; border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.55); background: #0e2136; }
+.lb figcaption { color: rgba(255,255,255,.82); font-size: 12.5px; font-weight: 700; text-align: center; }
+.lb figcaption b { color: white; }
+.lb button { position: absolute; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: white; cursor: pointer; font-family: inherit; transition: background .15s ease; }
+.lb button:hover { background: rgba(255,255,255,.3); }
+.lb-close { top: 16px; right: 18px; width: 42px; height: 42px; font-size: 20px; }
+.lb-nav { top: 50%; transform: translateY(-50%); width: 50px; height: 50px; font-size: 30px; line-height: 1; padding-bottom: 5px; }
+.lb-prev { left: 14px; }
+.lb-next { right: 14px; }
+
+@media (max-width: 760px) {
+  .stay-head { grid-template-columns: 1fr; gap: 10px; }
+  .stay-date { display: flex; width: fit-content; align-items: baseline; }
+  .stay-date strong { padding: 8px 4px 8px 12px; }
+  .stay-date span { padding: 8px 12px 8px 4px; }
+  .gal { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .lb { padding: 2vh 0; }
+  .lb img { max-width: 96vw; max-height: 76vh; }
+  .lb-nav { width: 40px; height: 40px; font-size: 24px; }
+}
+
 </style>
 </head>
 <body>
@@ -228,7 +280,110 @@ a { color: inherit; }
   </div>
 </section>
 
-<section class="paper pad"><p class="section-kicker">Accommodation</p><h2 class="section-title">住宿一覽</h2><div class="stay-grid"><div class="stay-card"><span class="stay-icon">🏨</span><b>City home 豫園店</b><small>9/12 · 1 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>唯梵洛桑高屋端公寓</b><small>9/13 – 9/15 · 3 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>夏茉藍灣海景美宿</b><small>9/16 – 9/17 · 2 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>嶼見海</b><small>9/18 · 1 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>井上屋民宿</b><small>9/19 – 9/22 · 4 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>白沙寂山 Clear Niew 日照金山民宿</b><small>9/23 – 9/24 · 2 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>阔野此间</b><small>9/25 · 1 晚</small></div><div class="stay-card"><span class="stay-icon">🏨</span><b>龚禧里·禧见酒店</b><small>9/26 · 1 晚</small></div></div></section>
+<section class="paper pad"><p class="section-kicker">Accommodation</p><h2 class="section-title">住宿一覽</h2><div class="stay-grid"><a class="stay-card" href="#stay-cityhome-yuyuan"><span class="stay-icon">🏨</span><b>City home 豫園店</b><small>9/12 · 1 晚</small><span class="shots">📷 8 張實拍 ›</span></a><a class="stay-card" href="#stay-weifan-luosang"><span class="stay-icon">🏨</span><b>唯梵洛桑高屋端公寓</b><small>9/13 – 9/15 · 3 晚</small><span class="shots">📷 12 張實拍 ›</span></a><a class="stay-card" href="#stay-xiamo-lanwan"><span class="stay-icon">🏨</span><b>夏茉藍灣海景美宿</b><small>9/16 – 9/17 · 2 晚</small><span class="shots">📷 10 張實拍 ›</span></a><a class="stay-card" href="#stay-yujianhai"><span class="stay-icon">🏨</span><b>嶼見海</b><small>9/18 · 1 晚</small><span class="shots">📷 12 張實拍 ›</span></a><a class="stay-card" href="#stay-jingshangwu"><span class="stay-icon">🏨</span><b>井上屋民宿</b><small>9/19 – 9/22 · 4 晚</small><span class="shots">📷 10 張實拍 ›</span></a><a class="stay-card" href="#stay-baisha-jishan"><span class="stay-icon">🏨</span><b>白沙寂山 Clear Niew 日照金山民宿</b><small>9/23 – 9/24 · 2 晚</small><span class="shots">📷 9 張實拍 ›</span></a><a class="stay-card" href="#stay-kuoye-cijian"><span class="stay-icon">🏨</span><b>阔野此间</b><small>9/25 · 1 晚</small><span class="shots">📷 9 張實拍 ›</span></a><a class="stay-card" href="#stay-gongxili"><span class="stay-icon">🏨</span><b>龚禧里·禧见酒店</b><small>9/26 · 1 晚</small><span class="shots">📷 7 張實拍 ›</span></a></div></section>
+
+<section class="paper pad stays" id="stays">
+  <p class="section-kicker">Stay Gallery</p>
+  <h2 class="section-title">住宿實拍相簿</h2>
+  <p class="stays-lead">依入住日期排序，收錄 8 間住宿共 77 張實拍照。點任一張可開啟原尺寸高清大圖（完整畫面、未裁切），大圖中可用左右方向鍵或畫面兩側箭頭切換，按 Esc 關閉。</p>
+  <article class="stay-block" id="stay-cityhome-yuyuan">
+    <header class="stay-head">
+      <div class="stay-date"><strong>9/12</strong><span>– 9/13</span></div>
+      <div class="stay-meta">
+        <h3>City home 豫園店</h3>
+        <div class="stay-tags"><span class="t-city">上海</span><span class="t-line">1 晚</span><span class="t-line">8 張實拍</span></div>
+      </div>
+    </header>
+    <div class="gal" data-title="City home 豫園店" data-sub="9/12 – 9/13｜上海">
+      <button type="button" class="gal-tile" data-full="stays/cityhome-yuyuan/01.jpg" aria-label="放大檢視 City home 豫園店 第 1 張"><img src="stays/cityhome-yuyuan/thumb/01.jpg" width="760" height="582" loading="lazy" decoding="async" alt="City home 豫園店 實拍 1"><span class="n">01</span></button><button type="button" class="gal-tile" data-full="stays/cityhome-yuyuan/02.jpg" aria-label="放大檢視 City home 豫園店 第 2 張"><img src="stays/cityhome-yuyuan/thumb/02.jpg" width="760" height="575" loading="lazy" decoding="async" alt="City home 豫園店 實拍 2"><span class="n">02</span></button><button type="button" class="gal-tile" data-full="stays/cityhome-yuyuan/03.jpg" aria-label="放大檢視 City home 豫園店 第 3 張"><img src="stays/cityhome-yuyuan/thumb/03.jpg" width="760" height="578" loading="lazy" decoding="async" alt="City home 豫園店 實拍 3"><span class="n">03</span></button><button type="button" class="gal-tile" data-full="stays/cityhome-yuyuan/04.jpg" aria-label="放大檢視 City home 豫園店 第 4 張"><img src="stays/cityhome-yuyuan/thumb/04.jpg" width="760" height="578" loading="lazy" decoding="async" alt="City home 豫園店 實拍 4"><span class="n">04</span></button><button type="button" class="gal-tile" data-full="stays/cityhome-yuyuan/05.jpg" aria-label="放大檢視 City home 豫園店 第 5 張"><img src="stays/cityhome-yuyuan/thumb/05.jpg" width="760" height="574" loading="lazy" decoding="async" alt="City home 豫園店 實拍 5"><span class="n">05</span></button><button type="button" class="gal-tile" data-full="stays/cityhome-yuyuan/06.jpg" aria-label="放大檢視 City home 豫園店 第 6 張"><img src="stays/cityhome-yuyuan/thumb/06.jpg" width="760" height="576" loading="lazy" decoding="async" alt="City home 豫園店 實拍 6"><span class="n">06</span></button><button type="button" class="gal-tile" data-full="stays/cityhome-yuyuan/07.jpg" aria-label="放大檢視 City home 豫園店 第 7 張"><img src="stays/cityhome-yuyuan/thumb/07.jpg" width="760" height="576" loading="lazy" decoding="async" alt="City home 豫園店 實拍 7"><span class="n">07</span></button><button type="button" class="gal-tile" data-full="stays/cityhome-yuyuan/08.jpg" aria-label="放大檢視 City home 豫園店 第 8 張"><img src="stays/cityhome-yuyuan/thumb/08.jpg" width="760" height="585" loading="lazy" decoding="async" alt="City home 豫園店 實拍 8"><span class="n">08</span></button>
+    </div>
+  </article>
+  <article class="stay-block" id="stay-weifan-luosang">
+    <header class="stay-head">
+      <div class="stay-date"><strong>9/13</strong><span>– 9/16</span></div>
+      <div class="stay-meta">
+        <h3>唯梵洛桑高屋端公寓</h3>
+        <div class="stay-tags"><span class="t-city">上海</span><span class="t-line">3 晚</span><span class="t-line">12 張實拍</span></div>
+      </div>
+    </header>
+    <div class="gal" data-title="唯梵洛桑高屋端公寓" data-sub="9/13 – 9/16｜上海">
+      <button type="button" class="gal-tile" data-full="stays/weifan-luosang/01.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 1 張"><img src="stays/weifan-luosang/thumb/01.jpg" width="760" height="509" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 1"><span class="n">01</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/02.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 2 張"><img src="stays/weifan-luosang/thumb/02.jpg" width="760" height="576" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 2"><span class="n">02</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/03.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 3 張"><img src="stays/weifan-luosang/thumb/03.jpg" width="760" height="509" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 3"><span class="n">03</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/04.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 4 張"><img src="stays/weifan-luosang/thumb/04.jpg" width="760" height="511" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 4"><span class="n">04</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/05.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 5 張"><img src="stays/weifan-luosang/thumb/05.jpg" width="760" height="514" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 5"><span class="n">05</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/06.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 6 張"><img src="stays/weifan-luosang/thumb/06.jpg" width="760" height="574" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 6"><span class="n">06</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/07.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 7 張"><img src="stays/weifan-luosang/thumb/07.jpg" width="760" height="510" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 7"><span class="n">07</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/08.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 8 張"><img src="stays/weifan-luosang/thumb/08.jpg" width="760" height="513" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 8"><span class="n">08</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/09.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 9 張"><img src="stays/weifan-luosang/thumb/09.jpg" width="760" height="511" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 9"><span class="n">09</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/10.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 10 張"><img src="stays/weifan-luosang/thumb/10.jpg" width="760" height="514" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 10"><span class="n">10</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/11.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 11 張"><img src="stays/weifan-luosang/thumb/11.jpg" width="760" height="509" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 11"><span class="n">11</span></button><button type="button" class="gal-tile" data-full="stays/weifan-luosang/12.jpg" aria-label="放大檢視 唯梵洛桑高屋端公寓 第 12 張"><img src="stays/weifan-luosang/thumb/12.jpg" width="760" height="511" loading="lazy" decoding="async" alt="唯梵洛桑高屋端公寓 實拍 12"><span class="n">12</span></button>
+    </div>
+  </article>
+  <article class="stay-block" id="stay-xiamo-lanwan">
+    <header class="stay-head">
+      <div class="stay-date"><strong>9/16</strong><span>– 9/18</span></div>
+      <div class="stay-meta">
+        <h3>夏茉藍灣海景美宿</h3>
+        <div class="stay-tags"><span class="t-city">大理</span><span class="t-line">2 晚</span><span class="t-line">10 張實拍</span></div>
+      </div>
+    </header>
+    <div class="gal" data-title="夏茉藍灣海景美宿" data-sub="9/16 – 9/18｜大理">
+      <button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/01.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 1 張"><img src="stays/xiamo-lanwan/thumb/01.jpg" width="760" height="511" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 1"><span class="n">01</span></button><button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/02.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 2 張"><img src="stays/xiamo-lanwan/thumb/02.jpg" width="760" height="511" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 2"><span class="n">02</span></button><button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/03.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 3 張"><img src="stays/xiamo-lanwan/thumb/03.jpg" width="760" height="508" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 3"><span class="n">03</span></button><button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/04.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 4 張"><img src="stays/xiamo-lanwan/thumb/04.jpg" width="760" height="512" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 4"><span class="n">04</span></button><button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/05.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 5 張"><img src="stays/xiamo-lanwan/thumb/05.jpg" width="760" height="511" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 5"><span class="n">05</span></button><button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/06.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 6 張"><img src="stays/xiamo-lanwan/thumb/06.jpg" width="760" height="511" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 6"><span class="n">06</span></button><button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/07.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 7 張"><img src="stays/xiamo-lanwan/thumb/07.jpg" width="760" height="509" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 7"><span class="n">07</span></button><button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/08.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 8 張"><img src="stays/xiamo-lanwan/thumb/08.jpg" width="760" height="510" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 8"><span class="n">08</span></button><button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/09.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 9 張"><img src="stays/xiamo-lanwan/thumb/09.jpg" width="760" height="511" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 9"><span class="n">09</span></button><button type="button" class="gal-tile" data-full="stays/xiamo-lanwan/10.jpg" aria-label="放大檢視 夏茉藍灣海景美宿 第 10 張"><img src="stays/xiamo-lanwan/thumb/10.jpg" width="760" height="512" loading="lazy" decoding="async" alt="夏茉藍灣海景美宿 實拍 10"><span class="n">10</span></button>
+    </div>
+  </article>
+  <article class="stay-block" id="stay-yujianhai">
+    <header class="stay-head">
+      <div class="stay-date"><strong>9/18</strong><span>– 9/19</span></div>
+      <div class="stay-meta">
+        <h3>嶼見海 Oceanfront</h3>
+        <div class="stay-tags"><span class="t-city">大理</span><span class="t-line">1 晚</span><span class="t-line">12 張實拍</span></div>
+      </div>
+    </header>
+    <div class="gal" data-title="嶼見海 Oceanfront" data-sub="9/18 – 9/19｜大理">
+      <button type="button" class="gal-tile" data-full="stays/yujianhai/01.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 1 張"><img src="stays/yujianhai/thumb/01.jpg" width="760" height="574" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 1"><span class="n">01</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/02.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 2 張"><img src="stays/yujianhai/thumb/02.jpg" width="760" height="548" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 2"><span class="n">02</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/03.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 3 張"><img src="stays/yujianhai/thumb/03.jpg" width="760" height="511" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 3"><span class="n">03</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/04.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 4 張"><img src="stays/yujianhai/thumb/04.jpg" width="760" height="577" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 4"><span class="n">04</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/05.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 5 張"><img src="stays/yujianhai/thumb/05.jpg" width="760" height="575" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 5"><span class="n">05</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/06.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 6 張"><img src="stays/yujianhai/thumb/06.jpg" width="760" height="512" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 6"><span class="n">06</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/07.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 7 張"><img src="stays/yujianhai/thumb/07.jpg" width="760" height="576" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 7"><span class="n">07</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/08.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 8 張"><img src="stays/yujianhai/thumb/08.jpg" width="760" height="573" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 8"><span class="n">08</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/09.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 9 張"><img src="stays/yujianhai/thumb/09.jpg" width="760" height="580" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 9"><span class="n">09</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/10.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 10 張"><img src="stays/yujianhai/thumb/10.jpg" width="760" height="572" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 10"><span class="n">10</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/11.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 11 張"><img src="stays/yujianhai/thumb/11.jpg" width="760" height="570" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 11"><span class="n">11</span></button><button type="button" class="gal-tile" data-full="stays/yujianhai/12.jpg" aria-label="放大檢視 嶼見海 Oceanfront 第 12 張"><img src="stays/yujianhai/thumb/12.jpg" width="760" height="585" loading="lazy" decoding="async" alt="嶼見海 Oceanfront 實拍 12"><span class="n">12</span></button>
+    </div>
+  </article>
+  <article class="stay-block" id="stay-jingshangwu">
+    <header class="stay-head">
+      <div class="stay-date"><strong>9/19</strong><span>– 9/23</span></div>
+      <div class="stay-meta">
+        <h3>井上屋民宿</h3>
+        <div class="stay-tags"><span class="t-city">麗江</span><span class="t-line">4 晚</span><span class="t-line">10 張實拍</span></div>
+      </div>
+    </header>
+    <div class="gal" data-title="井上屋民宿" data-sub="9/19 – 9/23｜麗江">
+      <button type="button" class="gal-tile" data-full="stays/jingshangwu/01.jpg" aria-label="放大檢視 井上屋民宿 第 1 張"><img src="stays/jingshangwu/thumb/01.jpg" width="760" height="514" loading="lazy" decoding="async" alt="井上屋民宿 實拍 1"><span class="n">01</span></button><button type="button" class="gal-tile" data-full="stays/jingshangwu/02.jpg" aria-label="放大檢視 井上屋民宿 第 2 張"><img src="stays/jingshangwu/thumb/02.jpg" width="760" height="454" loading="lazy" decoding="async" alt="井上屋民宿 實拍 2"><span class="n">02</span></button><button type="button" class="gal-tile" data-full="stays/jingshangwu/03.jpg" aria-label="放大檢視 井上屋民宿 第 3 張"><img src="stays/jingshangwu/thumb/03.jpg" width="760" height="571" loading="lazy" decoding="async" alt="井上屋民宿 實拍 3"><span class="n">03</span></button><button type="button" class="gal-tile" data-full="stays/jingshangwu/04.jpg" aria-label="放大檢視 井上屋民宿 第 4 張"><img src="stays/jingshangwu/thumb/04.jpg" width="760" height="582" loading="lazy" decoding="async" alt="井上屋民宿 實拍 4"><span class="n">04</span></button><button type="button" class="gal-tile" data-full="stays/jingshangwu/05.jpg" aria-label="放大檢視 井上屋民宿 第 5 張"><img src="stays/jingshangwu/thumb/05.jpg" width="760" height="510" loading="lazy" decoding="async" alt="井上屋民宿 實拍 5"><span class="n">05</span></button><button type="button" class="gal-tile" data-full="stays/jingshangwu/06.jpg" aria-label="放大檢視 井上屋民宿 第 6 張"><img src="stays/jingshangwu/thumb/06.jpg" width="760" height="511" loading="lazy" decoding="async" alt="井上屋民宿 實拍 6"><span class="n">06</span></button><button type="button" class="gal-tile" data-full="stays/jingshangwu/07.jpg" aria-label="放大檢視 井上屋民宿 第 7 張"><img src="stays/jingshangwu/thumb/07.jpg" width="760" height="518" loading="lazy" decoding="async" alt="井上屋民宿 實拍 7"><span class="n">07</span></button><button type="button" class="gal-tile" data-full="stays/jingshangwu/08.jpg" aria-label="放大檢視 井上屋民宿 第 8 張"><img src="stays/jingshangwu/thumb/08.jpg" width="760" height="576" loading="lazy" decoding="async" alt="井上屋民宿 實拍 8"><span class="n">08</span></button><button type="button" class="gal-tile" data-full="stays/jingshangwu/09.jpg" aria-label="放大檢視 井上屋民宿 第 9 張"><img src="stays/jingshangwu/thumb/09.jpg" width="760" height="510" loading="lazy" decoding="async" alt="井上屋民宿 實拍 9"><span class="n">09</span></button><button type="button" class="gal-tile" data-full="stays/jingshangwu/10.jpg" aria-label="放大檢視 井上屋民宿 第 10 張"><img src="stays/jingshangwu/thumb/10.jpg" width="760" height="509" loading="lazy" decoding="async" alt="井上屋民宿 實拍 10"><span class="n">10</span></button>
+    </div>
+  </article>
+  <article class="stay-block" id="stay-baisha-jishan">
+    <header class="stay-head">
+      <div class="stay-date"><strong>9/23</strong><span>– 9/25</span></div>
+      <div class="stay-meta">
+        <h3>白沙寂山 Clear Niew 日照金山民宿</h3>
+        <div class="stay-tags"><span class="t-city">麗江</span><span class="t-line">2 晚</span><span class="t-line">9 張實拍</span></div>
+      </div>
+    </header>
+    <div class="gal" data-title="白沙寂山 Clear Niew 日照金山民宿" data-sub="9/23 – 9/25｜麗江">
+      <button type="button" class="gal-tile" data-full="stays/baisha-jishan/01.jpg" aria-label="放大檢視 白沙寂山 Clear Niew 日照金山民宿 第 1 張"><img src="stays/baisha-jishan/thumb/01.jpg" width="760" height="570" loading="lazy" decoding="async" alt="白沙寂山 Clear Niew 日照金山民宿 實拍 1"><span class="n">01</span></button><button type="button" class="gal-tile" data-full="stays/baisha-jishan/02.jpg" aria-label="放大檢視 白沙寂山 Clear Niew 日照金山民宿 第 2 張"><img src="stays/baisha-jishan/thumb/02.jpg" width="760" height="577" loading="lazy" decoding="async" alt="白沙寂山 Clear Niew 日照金山民宿 實拍 2"><span class="n">02</span></button><button type="button" class="gal-tile" data-full="stays/baisha-jishan/03.jpg" aria-label="放大檢視 白沙寂山 Clear Niew 日照金山民宿 第 3 張"><img src="stays/baisha-jishan/thumb/03.jpg" width="760" height="570" loading="lazy" decoding="async" alt="白沙寂山 Clear Niew 日照金山民宿 實拍 3"><span class="n">03</span></button><button type="button" class="gal-tile" data-full="stays/baisha-jishan/04.jpg" aria-label="放大檢視 白沙寂山 Clear Niew 日照金山民宿 第 4 張"><img src="stays/baisha-jishan/thumb/04.jpg" width="760" height="566" loading="lazy" decoding="async" alt="白沙寂山 Clear Niew 日照金山民宿 實拍 4"><span class="n">04</span></button><button type="button" class="gal-tile" data-full="stays/baisha-jishan/05.jpg" aria-label="放大檢視 白沙寂山 Clear Niew 日照金山民宿 第 5 張"><img src="stays/baisha-jishan/thumb/05.jpg" width="760" height="574" loading="lazy" decoding="async" alt="白沙寂山 Clear Niew 日照金山民宿 實拍 5"><span class="n">05</span></button><button type="button" class="gal-tile" data-full="stays/baisha-jishan/06.jpg" aria-label="放大檢視 白沙寂山 Clear Niew 日照金山民宿 第 6 張"><img src="stays/baisha-jishan/thumb/06.jpg" width="760" height="576" loading="lazy" decoding="async" alt="白沙寂山 Clear Niew 日照金山民宿 實拍 6"><span class="n">06</span></button><button type="button" class="gal-tile" data-full="stays/baisha-jishan/07.jpg" aria-label="放大檢視 白沙寂山 Clear Niew 日照金山民宿 第 7 張"><img src="stays/baisha-jishan/thumb/07.jpg" width="760" height="575" loading="lazy" decoding="async" alt="白沙寂山 Clear Niew 日照金山民宿 實拍 7"><span class="n">07</span></button><button type="button" class="gal-tile" data-full="stays/baisha-jishan/08.jpg" aria-label="放大檢視 白沙寂山 Clear Niew 日照金山民宿 第 8 張"><img src="stays/baisha-jishan/thumb/08.jpg" width="760" height="575" loading="lazy" decoding="async" alt="白沙寂山 Clear Niew 日照金山民宿 實拍 8"><span class="n">08</span></button><button type="button" class="gal-tile" data-full="stays/baisha-jishan/09.jpg" aria-label="放大檢視 白沙寂山 Clear Niew 日照金山民宿 第 9 張"><img src="stays/baisha-jishan/thumb/09.jpg" width="760" height="576" loading="lazy" decoding="async" alt="白沙寂山 Clear Niew 日照金山民宿 實拍 9"><span class="n">09</span></button>
+    </div>
+  </article>
+  <article class="stay-block" id="stay-kuoye-cijian">
+    <header class="stay-head">
+      <div class="stay-date"><strong>9/25</strong><span>– 9/26</span></div>
+      <div class="stay-meta">
+        <h3>阔野此间</h3>
+        <div class="stay-tags"><span class="t-city">香格里拉</span><span class="t-line">1 晚</span><span class="t-line">9 張實拍</span></div>
+      </div>
+    </header>
+    <div class="gal" data-title="阔野此间" data-sub="9/25 – 9/26｜香格里拉">
+      <button type="button" class="gal-tile" data-full="stays/kuoye-cijian/01.jpg" aria-label="放大檢視 阔野此间 第 1 張"><img src="stays/kuoye-cijian/thumb/01.jpg" width="760" height="510" loading="lazy" decoding="async" alt="阔野此间 實拍 1"><span class="n">01</span></button><button type="button" class="gal-tile" data-full="stays/kuoye-cijian/02.jpg" aria-label="放大檢視 阔野此间 第 2 張"><img src="stays/kuoye-cijian/thumb/02.jpg" width="760" height="901" loading="lazy" decoding="async" alt="阔野此间 實拍 2"><span class="n">02</span></button><button type="button" class="gal-tile" data-full="stays/kuoye-cijian/03.jpg" aria-label="放大檢視 阔野此间 第 3 張"><img src="stays/kuoye-cijian/thumb/03.jpg" width="760" height="510" loading="lazy" decoding="async" alt="阔野此间 實拍 3"><span class="n">03</span></button><button type="button" class="gal-tile" data-full="stays/kuoye-cijian/04.jpg" aria-label="放大檢視 阔野此间 第 4 張"><img src="stays/kuoye-cijian/thumb/04.jpg" width="760" height="511" loading="lazy" decoding="async" alt="阔野此间 實拍 4"><span class="n">04</span></button><button type="button" class="gal-tile" data-full="stays/kuoye-cijian/05.jpg" aria-label="放大檢視 阔野此间 第 5 張"><img src="stays/kuoye-cijian/thumb/05.jpg" width="760" height="515" loading="lazy" decoding="async" alt="阔野此间 實拍 5"><span class="n">05</span></button><button type="button" class="gal-tile" data-full="stays/kuoye-cijian/06.jpg" aria-label="放大檢視 阔野此间 第 6 張"><img src="stays/kuoye-cijian/thumb/06.jpg" width="760" height="506" loading="lazy" decoding="async" alt="阔野此间 實拍 6"><span class="n">06</span></button><button type="button" class="gal-tile" data-full="stays/kuoye-cijian/07.jpg" aria-label="放大檢視 阔野此间 第 7 張"><img src="stays/kuoye-cijian/thumb/07.jpg" width="760" height="509" loading="lazy" decoding="async" alt="阔野此间 實拍 7"><span class="n">07</span></button><button type="button" class="gal-tile" data-full="stays/kuoye-cijian/08.jpg" aria-label="放大檢視 阔野此间 第 8 張"><img src="stays/kuoye-cijian/thumb/08.jpg" width="760" height="509" loading="lazy" decoding="async" alt="阔野此间 實拍 8"><span class="n">08</span></button><button type="button" class="gal-tile" data-full="stays/kuoye-cijian/09.jpg" aria-label="放大檢視 阔野此间 第 9 張"><img src="stays/kuoye-cijian/thumb/09.jpg" width="760" height="510" loading="lazy" decoding="async" alt="阔野此间 實拍 9"><span class="n">09</span></button>
+    </div>
+  </article>
+  <article class="stay-block" id="stay-gongxili">
+    <header class="stay-head">
+      <div class="stay-date"><strong>9/26</strong><span>– 9/27</span></div>
+      <div class="stay-meta">
+        <h3>龚禧里·禧见酒店</h3>
+        <div class="stay-tags"><span class="t-city">昆明</span><span class="t-line">1 晚</span><span class="t-line">7 張實拍</span></div>
+      </div>
+    </header>
+    <div class="gal" data-title="龚禧里·禧见酒店" data-sub="9/26 – 9/27｜昆明">
+      <button type="button" class="gal-tile" data-full="stays/gongxili/01.jpg" aria-label="放大檢視 龚禧里·禧见酒店 第 1 張"><img src="stays/gongxili/thumb/01.jpg" width="760" height="508" loading="lazy" decoding="async" alt="龚禧里·禧见酒店 實拍 1"><span class="n">01</span></button><button type="button" class="gal-tile" data-full="stays/gongxili/02.jpg" aria-label="放大檢視 龚禧里·禧见酒店 第 2 張"><img src="stays/gongxili/thumb/02.jpg" width="760" height="511" loading="lazy" decoding="async" alt="龚禧里·禧见酒店 實拍 2"><span class="n">02</span></button><button type="button" class="gal-tile" data-full="stays/gongxili/03.jpg" aria-label="放大檢視 龚禧里·禧见酒店 第 3 張"><img src="stays/gongxili/thumb/03.jpg" width="760" height="509" loading="lazy" decoding="async" alt="龚禧里·禧见酒店 實拍 3"><span class="n">03</span></button><button type="button" class="gal-tile" data-full="stays/gongxili/04.jpg" aria-label="放大檢視 龚禧里·禧见酒店 第 4 張"><img src="stays/gongxili/thumb/04.jpg" width="760" height="513" loading="lazy" decoding="async" alt="龚禧里·禧见酒店 實拍 4"><span class="n">04</span></button><button type="button" class="gal-tile" data-full="stays/gongxili/05.jpg" aria-label="放大檢視 龚禧里·禧见酒店 第 5 張"><img src="stays/gongxili/thumb/05.jpg" width="760" height="508" loading="lazy" decoding="async" alt="龚禧里·禧见酒店 實拍 5"><span class="n">05</span></button><button type="button" class="gal-tile" data-full="stays/gongxili/06.jpg" aria-label="放大檢視 龚禧里·禧见酒店 第 6 張"><img src="stays/gongxili/thumb/06.jpg" width="760" height="514" loading="lazy" decoding="async" alt="龚禧里·禧见酒店 實拍 6"><span class="n">06</span></button><button type="button" class="gal-tile" data-full="stays/gongxili/07.jpg" aria-label="放大檢視 龚禧里·禧见酒店 第 7 張"><img src="stays/gongxili/thumb/07.jpg" width="760" height="517" loading="lazy" decoding="async" alt="龚禧里·禧见酒店 實拍 7"><span class="n">07</span></button>
+    </div>
+  </article>
+</section>
+
 
 <section class="paper chapter">
       <header class="chapter-head">
@@ -250,7 +405,7 @@ a { color: inherit; }
           <h3>啟程．抵達上海</h3>
           <span class="city-tag">上海</span>
         </div>
-        <span class="stay">🏨 City home 豫園店</span>
+        <a class="stay" href="#stay-cityhome-yuyuan">🏨 City home 豫園店　📷 看實拍 ›</a>
         <div class="transport">➜ ✈ 松山 T1 17:15 → 虹橋 T1 18:55</div>
         <div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>搭機從松山機場（17:15）飛往上海虹橋機場（18:55）</span><span>入住飯店</span></div><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.12%20(%E9%80%B1%E5%85%AD)/%E8%B1%AB%E5%9C%92%E5%A4%9C%E6%99%AF.jpg" alt="豫園夜景" loading="lazy"></div>
@@ -264,7 +419,7 @@ a { color: inherit; }
           <h3>老城廂．外灘水岸</h3>
           <span class="city-tag">上海</span>
         </div>
-        <span class="stay">🏨 唯梵洛桑高屋端公寓</span>
+        <a class="stay" href="#stay-weifan-luosang">🏨 唯梵洛桑高屋端公寓　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.13%20(%E9%80%B1%E6%97%A5)/%E8%B1%AB%E5%9C%92%E7%99%BD%E5%A4%A9.jpg" alt="豫園白天" loading="lazy"></div>
@@ -296,7 +451,7 @@ a { color: inherit; }
           <h3>梧桐街區．宮廷宴</h3>
           <span class="city-tag">上海</span>
         </div>
-        <span class="stay">🏨 唯梵洛桑高屋端公寓</span>
+        <a class="stay" href="#stay-weifan-luosang">🏨 唯梵洛桑高屋端公寓　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.14%20(%E9%80%B1%E4%B8%80)/%E5%BC%B5%E5%9C%92%EF%BC%88%E7%9F%B3%E5%BA%AB%E9%96%80%E8%A1%97%E5%8D%80%EF%BC%89.jpg" alt="張園．石庫門街區" loading="lazy"></div>
@@ -322,7 +477,7 @@ a { color: inherit; }
           <h3>朱家角水鄉一日</h3>
           <span class="city-tag">上海</span>
         </div>
-        <span class="stay">🏨 唯梵洛桑高屋端公寓</span>
+        <a class="stay" href="#stay-weifan-luosang">🏨 唯梵洛桑高屋端公寓　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>搭滬朱高速快線前往朱家角</span></div><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.15%20(%E9%80%B1%E4%BA%8C)/%E6%9C%B1%E5%AE%B6%E8%A7%92.jpg" alt="朱家角" loading="lazy"></div>
@@ -348,7 +503,7 @@ a { color: inherit; }
           <h3>外灘晨光．飛往大理</h3>
           <span class="city-tag">上海→大理</span>
         </div>
-        <span class="stay">🏨 夏茉藍灣海景美宿</span>
+        <a class="stay" href="#stay-xiamo-lanwan">🏨 夏茉藍灣海景美宿　📷 看實拍 ›</a>
         <div class="transport">➜ ✈ 浦東 T1 16:45 → 大理鳳儀 20:30</div>
         <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.16%20(%E9%80%B1%E4%B8%89)/%E4%B8%8A%E6%B5%B7%E5%A4%96%E7%81%98.jpg" alt="上海外灘" loading="lazy"></div>
@@ -381,7 +536,7 @@ a { color: inherit; }
           <h3>崇聖寺三塔．大理古城</h3>
           <span class="city-tag">大理</span>
         </div>
-        <span class="stay">🏨 夏茉藍灣海景美宿</span>
+        <a class="stay" href="#stay-xiamo-lanwan">🏨 夏茉藍灣海景美宿　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.17%20(%E9%80%B1%E5%9B%9B)/%E5%B4%87%E8%81%96%E5%AF%BA%E4%B8%89%E5%A1%94.jpg" alt="崇聖寺三塔" loading="lazy"></div>
@@ -407,7 +562,7 @@ a { color: inherit; }
           <h3>童話山海．雙廊古鎮</h3>
           <span class="city-tag">大理</span>
         </div>
-        <span class="stay">🏨 嶼見海</span>
+        <a class="stay" href="#stay-yujianhai">🏨 嶼見海　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>前往童話山海</span></div><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.18%20(%E9%80%B1%E4%BA%94)/%E7%AB%A5%E8%A9%B1%E5%B1%B1%E6%B5%B7.webp" alt="童話山海" loading="lazy"></div>
@@ -427,7 +582,7 @@ a { color: inherit; }
           <h3>沙溪古鎮．前往麗江</h3>
           <span class="city-tag">大理→麗江</span>
         </div>
-        <span class="stay">🏨 井上屋民宿（有三輪車接送行李）</span>
+        <a class="stay" href="#stay-jingshangwu">🏨 井上屋民宿（有三輪車接送行李）　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>在飯店吃早餐看日出</span><span>前往沙溪古鎮</span></div></div><div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>前往麗江古城</span></div><div class="spot-grid"><article class="spot-card multi-photo">
       <div class="spot-img"><img src="2026.9.19%20(%E9%80%B1%E5%85%AD)/%E6%B2%99%E6%BA%AA%E5%8F%A4%E9%8E%AE.jpg" alt="沙溪古鎮" loading="lazy"><img src="2026.9.19%20(%E9%80%B1%E5%85%AD)/%E6%B2%99%E6%BA%AA%E5%8F%A4%E9%8E%AE1.jpg" alt="沙溪古鎮" loading="lazy"><span class="photo-count">2 張</span></div>
@@ -457,7 +612,7 @@ a { color: inherit; }
           <h3>麗江古城巡禮</h3>
           <span class="city-tag">麗江</span>
         </div>
-        <span class="stay">🏨 井上屋民宿</span>
+        <a class="stay" href="#stay-jingshangwu">🏨 井上屋民宿　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>東巴谷日照金山（視天氣）</span></div><div class="spot-grid"><article class="spot-card multi-photo">
       <div class="spot-img"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%BA%97%E6%B1%9F%E5%A4%A7%E7%A0%94%E5%8F%A4%E5%9F%8E.jpg" alt="麗江大研古城" loading="lazy"><img src="2026.9.20%20(%E9%80%B1%E6%97%A5)/%E9%BA%97%E6%B1%9F%E5%A4%A7%E7%A0%94%E5%8F%A4%E5%9F%8E%201.webp" alt="麗江大研古城" loading="lazy"><span class="photo-count">2 張</span></div>
@@ -495,7 +650,7 @@ a { color: inherit; }
           <h3>白沙古鎮．束河古鎮</h3>
           <span class="city-tag">麗江</span>
         </div>
-        <span class="stay">🏨 井上屋民宿</span>
+        <a class="stay" href="#stay-jingshangwu">🏨 井上屋民宿　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card multi-photo">
       <div class="spot-img"><img src="2026.9.21%20(%E9%80%B1%E4%B8%80)/%E7%99%BD%E6%B2%99%E5%8F%A4%E9%8E%AE.jpeg" alt="白沙古鎮" loading="lazy"><img src="2026.9.21%20(%E9%80%B1%E4%B8%80)/%E7%99%BD%E6%B2%99%E5%8F%A4%E9%8E%AE2.jpg" alt="白沙古鎮" loading="lazy"><span class="photo-count">2 張</span></div>
@@ -515,7 +670,7 @@ a { color: inherit; }
           <h3>婚紗拍攝日</h3>
           <span class="city-tag">麗江</span>
         </div>
-        <span class="stay">🏨 井上屋民宿</span>
+        <a class="stay" href="#stay-jingshangwu">🏨 井上屋民宿　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>拍婚紗</span></div><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.22%20(%E9%80%B1%E4%BA%8C)/%E9%BB%91%E9%BE%8D%E6%BD%AD%E5%85%AC%E5%9C%92.jpg" alt="黑龍潭公園" loading="lazy"></div>
@@ -532,7 +687,7 @@ a { color: inherit; }
           <h3>選片．聽花谷</h3>
           <span class="city-tag">麗江</span>
         </div>
-        <span class="stay">🏨 白沙寂山 Clear Niew 日照金山民宿</span>
+        <a class="stay" href="#stay-baisha-jishan">🏨 白沙寂山 Clear Niew 日照金山民宿　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>選婚紗照片</span></div></div><div class="period"><span class="period-tag">下午</span><div class="spot-grid"><article class="spot-card multi-photo">
       <div class="spot-img"><img src="2026.9.23%20(%E9%80%B1%E4%B8%89)/%E8%81%BD%E8%8A%B1%E8%B0%B71.jpg" alt="聽花谷" loading="lazy"><img src="2026.9.23%20(%E9%80%B1%E4%B8%89)/%E8%81%BD%E8%8A%B1%E8%B0%B72.jpeg" alt="聽花谷" loading="lazy"><img src="2026.9.23%20(%E9%80%B1%E4%B8%89)/%E8%81%BD%E8%8A%B1%E8%B0%B73.avif" alt="聽花谷" loading="lazy"><span class="photo-count">3 張</span></div>
@@ -549,7 +704,7 @@ a { color: inherit; }
           <h3>玉龍雪山全日</h3>
           <span class="city-tag">麗江</span>
         </div>
-        <span class="stay">🏨 白沙寂山 Clear Niew 日照金山民宿</span>
+        <a class="stay" href="#stay-baisha-jishan">🏨 白沙寂山 Clear Niew 日照金山民宿　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.24%20(%E9%80%B1%E5%9B%9B)/%E7%8E%89%E9%BE%8D%E9%9B%AA%E5%B1%B1.jpg" alt="玉龍雪山" loading="lazy"></div>
@@ -590,7 +745,7 @@ a { color: inherit; }
           <h3>虎跳峽．獨克宗古城．松贊林寺</h3>
           <span class="city-tag">麗江→香格里拉</span>
         </div>
-        <span class="stay">🏨 阔野此间</span>
+        <a class="stay" href="#stay-kuoye-cijian">🏨 阔野此间　📷 看實拍 ›</a>
         
         <div class="period"><span class="period-tag">上午</span><div class="logi-line"><span>搭車前往香格里拉</span></div><div class="spot-grid"><article class="spot-card">
       <div class="spot-img"><img src="2026.9.25%20(%E9%80%B1%E4%BA%94)/%E8%99%8E%E8%B7%B3%E5%B3%BD.jpg" alt="虎跳峽" loading="lazy"></div>
@@ -610,7 +765,7 @@ a { color: inherit; }
           <h3>動車赴昆明</h3>
           <span class="city-tag">香格里拉→昆明</span>
         </div>
-        <span class="stay">🏨 龚禧里·禧见酒店</span>
+        <a class="stay" href="#stay-gongxili">🏨 龚禧里·禧见酒店　📷 看實拍 ›</a>
         <div class="transport">➜ 🚄 動車 17:25 → 22:04（香格里拉→昆明）</div>
         <div class="period"><span class="period-tag">下午</span><div class="logi-line"><span>動車前往昆明（17:25–22:04）</span></div></div>
       </div>
@@ -644,5 +799,70 @@ a { color: inherit; }
 </footer>
 
 </main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="住宿照片檢視">
+  <button type="button" class="lb-close" id="lbClose" aria-label="關閉">✕</button>
+  <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="上一張">‹</button>
+  <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="下一張">›</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+</div>
+<script>
+(function () {
+  var lb = document.getElementById('lb'), img = document.getElementById('lbImg'),
+      cap = document.getElementById('lbCap'), list = [], idx = 0, title = '', sub = '', opener = null;
+
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    var t = list[idx];
+    img.src = t.dataset.full;
+    img.alt = t.querySelector('img').alt;
+    cap.innerHTML = '<b>' + title + '</b>　' + sub + '　·　' + (idx + 1) + ' / ' + list.length;
+    [idx + 1, idx - 1].forEach(function (j) {           // 預先載入前後張，切換更順
+      var n = list[(j + list.length) % list.length];
+      if (n) { var p = new Image(); p.src = n.dataset.full; }
+    });
+  }
+  function open(tile) {
+    var gal = tile.closest('.gal');
+    list = Array.prototype.slice.call(gal.querySelectorAll('.gal-tile'));
+    title = gal.dataset.title; sub = gal.dataset.sub;
+    opener = tile;
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    show(list.indexOf(tile));
+  }
+  function close() {
+    lb.hidden = true; img.src = '';
+    document.body.style.overflow = '';
+    if (opener) { opener.focus(); opener = null; }
+  }
+
+  document.addEventListener('click', function (e) {
+    var tile = e.target.closest('.gal-tile');
+    if (tile) { open(tile); return; }
+    if (e.target.id === 'lbClose' || e.target === lb || e.target.tagName === 'FIGURE') { close(); return; }
+    if (e.target.id === 'lbPrev') { show(idx - 1); return; }
+    if (e.target.id === 'lbNext') { show(idx + 1); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+    else if (e.key === 'ArrowRight') show(idx + 1);
+  });
+  var x0 = null;                                        // 手機左右滑動切換
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();
+</script>
+
 </body>
 </html>
